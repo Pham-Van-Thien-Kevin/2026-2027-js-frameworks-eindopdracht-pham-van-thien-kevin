@@ -19,7 +19,8 @@ const lines = computed(() =>
 
 const shippingNote = computed(() => {
   const { shippingCost, shippingDays, currency } = props.breakdown
-  const cost = shippingCost === 0 ? 'Free shipping' : `Shipping ${formatPrice(shippingCost, currency)}`
+  const cost =
+    shippingCost === 0 ? 'Free shipping' : `Shipping ${formatPrice(shippingCost, currency)}`
   return `${cost}, delivered within ${pluralize(shippingDays, 'working day', 'working days')}.`
 })
 </script>
