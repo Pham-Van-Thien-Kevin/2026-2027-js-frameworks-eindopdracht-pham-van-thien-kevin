@@ -20,6 +20,7 @@ const detailRoute = computed(() => ({
 <template>
   <section class="hero" aria-labelledby="hero-heading">
     <img
+      v-if="imageUrl"
       class="hero__image"
       :src="imageUrl"
       :alt="imageAlt"

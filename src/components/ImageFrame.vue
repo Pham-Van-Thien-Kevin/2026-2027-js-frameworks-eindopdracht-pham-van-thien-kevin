@@ -3,7 +3,7 @@ import { computed, ref, watch, type ImgHTMLAttributes } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    src: string
+    src: string | null
     alt: string
     ratio: string
     priority?: boolean
@@ -21,6 +21,8 @@ const loadingAttributes = computed<ImgHTMLAttributes>(() =>
     : { loading: 'lazy', decoding: 'async' },
 )
 
+const visibleSrc = computed(() => (hasError.value ? null : props.src))
+
 const imageStyle = computed(() => ({ objectFit: props.fit, objectPosition: props.position }))
 
 watch(
@@ -37,16 +39,16 @@ function onError() {
 
 <template>
   <div class="frame" :style="{ aspectRatio: ratio }">
-    <div v-if="hasError" class="frame__placeholder" role="img" :aria-label="alt"></div>
     <img
-      v-else
+      v-if="visibleSrc"
       class="frame__image"
-      :src="src"
+      :src="visibleSrc"
       :alt="alt"
       v-bind="loadingAttributes"
       :style="imageStyle"
       @error="onError"
     />
+    <div v-else class="frame__placeholder" role="img" :aria-label="alt"></div>
   </div>
 </template>
 

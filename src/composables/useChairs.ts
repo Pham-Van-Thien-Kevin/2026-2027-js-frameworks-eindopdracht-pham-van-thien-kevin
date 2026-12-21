@@ -1,19 +1,28 @@
 import { CHAIR_IMAGE_DIR, HERO_IMAGE } from '@/config/images'
 import chairsData from '@/data/chairs.json'
+import imageManifest from '@/data/image-manifest.json'
 import type { Chair } from '@/types/chair'
 import type { PriceBounds } from '@/types/filters'
 
 const chairs: Chair[] = chairsData
+const availableImages: Record<string, string[]> = imageManifest
 
 export function getChairSlug(id: string): string {
   return id.toLowerCase()
 }
 
-export function getChairImageUrl(id: string, fileName: string): string {
+export function hasChairImage(id: string, fileName: string): boolean {
+  return availableImages[getChairSlug(id)]?.includes(fileName) ?? false
+}
+
+export function getChairImageUrl(id: string, fileName: string): string | null {
+  if (!hasChairImage(id, fileName)) {
+    return null
+  }
   return `${import.meta.env.BASE_URL}${CHAIR_IMAGE_DIR}/${getChairSlug(id)}/${fileName}`
 }
 
-export function getChairHeroUrl(chair: Chair): string {
+export function getChairHeroUrl(chair: Chair): string | null {
   return getChairImageUrl(chair.id, HERO_IMAGE)
 }
 
