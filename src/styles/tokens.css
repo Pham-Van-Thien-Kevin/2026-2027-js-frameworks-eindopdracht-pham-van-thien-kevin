@@ -41,4 +41,10 @@
   --duration-fast: 300ms;
   --duration: 600ms;
   --duration-slow: 900ms;
+  --duration-hero: 20s;
+
+  --hero-zoom: 1.06;
+  --hover-zoom: 1.03;
+  --hero-min-height: 85svh;
+  --measure: 34rem;
 }
