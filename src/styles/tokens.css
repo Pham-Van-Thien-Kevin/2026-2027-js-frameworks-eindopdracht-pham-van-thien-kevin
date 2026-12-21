@@ -10,6 +10,7 @@
   --on-ink: #f6f4ef;
   --muted-on-ink: #a8a49c;
   --accent-on-ink: #c8b58a;
+  --line-on-ink: rgba(246, 244, 239, 0.16);
 
   --font-display: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
@@ -42,6 +43,7 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
 
   --border: 1px solid var(--line);
+  --border-on-ink: 1px solid var(--line-on-ink);
   --radius: 2px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
