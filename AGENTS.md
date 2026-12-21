@@ -9,4 +9,5 @@
 - Geen Vue 2-syntax (geen `this.$router`, geen `path: '*'`, geen destructuring van `useRoute()`).
 - Clean code: geen duplicatie, geen magic numbers, geen dead code, geen `console.log`, geen code-commentaar.
 - Git: nooit werken op `main`. Feature branches, kleine commits (Conventional Commits). Commit en merge NOOIT zonder mijn expliciete toestemming, elke keer opnieuw.
+- Elke commit moet op zichzelf `npm run build` halen: een import en het bestand dat geïmporteerd wordt zitten altijd in dezelfde commit.
 - Maakt de agent twee keer dezelfde fout: stel voor om hier een regel toe te voegen.

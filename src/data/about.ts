@@ -30,20 +30,36 @@ export const LAB_TECHNOLOGIES: LabTechnology[] = [
     title: 'Memory foam support',
     text: 'We tested foams of different densities to find one that softens with body heat and slowly returns to shape when you stand up. It now shapes the head pillows in the collection.',
     keyword: 'memory foam',
+    view: {
+      file: 'memory-foam.jpg',
+      description: 'Grey memory foam slowly recovering from a handprint',
+    },
   },
   {
     title: 'Cold-cure foam seats',
     text: 'Foam moulded at a low temperature keeps an even, open cell structure. In our compression tests it kept its height far longer than standard moulded foam.',
     keyword: 'cold-cure',
+    view: {
+      file: 'cold-cure-foam.jpg',
+      description: 'Cross section of a cold-cure foam seat with an even cell structure',
+    },
   },
   {
     title: 'Breathable mesh',
     text: 'We measured heat build-up during long sessions and worked with makers on a tensioned mesh that lets air move through the chair without losing support.',
     keyword: 'mesh',
+    view: {
+      file: 'breathable-mesh.jpg',
+      description: 'Tensioned black mesh with light shining through the weave',
+    },
   },
   {
     title: 'Adjustable lumbar support',
     text: 'Our posture studies showed that support at the lower back matters more than any other adjustment. Every lumbar system we approve can be set to your height.',
     keyword: 'lumbar',
+    view: {
+      file: 'lumbar-support.jpg',
+      description: 'Adjustable lumbar support on the back of an ergonomic chair',
+    },
   },
 ]
