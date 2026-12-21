@@ -12,3 +12,20 @@ export function formatPrice(amount: number, currency: string): string {
     maximumFractionDigits: fractionDigits,
   }).format(amount)
 }
+
+export function formatPriceDelta(amount: number, currency: string): string {
+  return amount === 0 ? 'Included' : `+${formatPrice(amount, currency)}`
+}
+
+export function pluralize(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`
+}
+
+export function toKebabCase(value: string): string {
+  return value.trim().toLowerCase().split(/\s+/).join('-')
+}
+
+export function formatSpecLabel(key: string): string {
+  const words = key.replace(/([A-Z])/g, ' $1').toLowerCase()
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}

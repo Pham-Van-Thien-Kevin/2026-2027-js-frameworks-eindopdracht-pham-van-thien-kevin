@@ -1,8 +1,10 @@
-import { CHAIR_IMAGE_DIR, HERO_IMAGE } from '@/config/images'
+import { CHAIR_IMAGE_DIR, GALLERY_VIEWS, HERO_IMAGE, IMAGE_EXTENSION } from '@/config/images'
 import chairsData from '@/data/chairs.json'
 import imageManifest from '@/data/image-manifest.json'
 import type { Chair } from '@/types/chair'
 import type { PriceBounds } from '@/types/filters'
+import type { GalleryImage } from '@/types/ui'
+import { toKebabCase } from '@/utils/format'
 
 const chairs: Chair[] = chairsData
 const availableImages: Record<string, string[]> = imageManifest
@@ -32,6 +34,30 @@ export function getChairHeroAlt(chair: Chair): string {
   return `${chair.name}${colorPart}, studio three-quarter view`
 }
 
+function getLeadImage(chair: Chair, colorName: string | null): GalleryImage {
+  const colorSrc = colorName
+    ? getChairImageUrl(chair.id, `${toKebabCase(colorName)}${IMAGE_EXTENSION}`)
+    : null
+
+  if (colorSrc && colorName) {
+    return { src: colorSrc, alt: `${chair.name} in ${colorName}` }
+  }
+  return { src: getChairHeroUrl(chair), alt: getChairHeroAlt(chair) }
+}
+
+export function getGalleryImages(chair: Chair, colorName: string | null): GalleryImage[] {
+  const views = GALLERY_VIEWS.map(({ file, view }) => ({
+    src: getChairImageUrl(chair.id, file),
+    alt: `${chair.name}, ${view}`,
+  })).filter((image) => image.src !== null)
+
+  return [getLeadImage(chair, colorName), ...views]
+}
+
+export function hasStock(item: { stock: number }): boolean {
+  return item.stock > 0
+}
+
 export function getChairStock(chair: Chair): number {
   if (!chair.inStock) {
     return 0
@@ -58,5 +84,16 @@ export function useChairs() {
     return { min: Math.min(...prices), max: Math.max(...prices) }
   }
 
-  return { getChairs, getChairById, getAllTags, getPriceBounds }
+  function countSharedTags(chair: Chair, other: Chair): number {
+    return other.tags.filter((tag) => chair.tags.includes(tag)).length
+  }
+
+  function getRelatedChairs(chair: Chair, count: number): Chair[] {
+    return chairs
+      .filter((other) => other.id !== chair.id)
+      .sort((a, b) => countSharedTags(chair, b) - countSharedTags(chair, a))
+      .slice(0, count)
+  }
+
+  return { getChairs, getChairById, getAllTags, getPriceBounds, getRelatedChairs }
 }
