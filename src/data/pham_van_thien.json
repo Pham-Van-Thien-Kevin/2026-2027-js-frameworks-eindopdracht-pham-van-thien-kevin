@@ -1,0 +1,147 @@
+{
+  "racerChair": {
+    "id": "GC-R7",
+    "name": "Apex Racer R7 Gaming Chair",
+    "brand": "Thundergrid",
+    "tagline": "Marathon comfort for every match.",
+    "description": "An ergonomic gaming chair with a high backrest, adjustable 4D armrests and a magnetic memory foam head pillow. The cold-cure foam seat keeps its shape after years of daily use. A tilt mechanism with 155 degree recline lets you rest between matches.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 229,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviewCount": 871,
+    "tags": [
+      "gaming",
+      "ergonomic",
+      "recline",
+      "lumbar",
+      "office"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 19,
+      "days": 6,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Breathable fabric",
+        "priceDelta": 0,
+        "stock": 47
+      },
+      {
+        "material": "PU leather",
+        "priceDelta": 30,
+        "stock": 38
+      },
+      {
+        "material": "Mesh back with fabric seat",
+        "priceDelta": 45,
+        "stock": 12
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Carbon Red",
+        "main": "#1E1E1E",
+        "accent": "#D7263D",
+        "stock": 33
+      },
+      {
+        "name": "Arctic Blue",
+        "main": "#E9EEF2",
+        "accent": "#2E86DE",
+        "stock": 21
+      },
+      {
+        "name": "Stealth",
+        "main": "#111111",
+        "accent": "#444444",
+        "stock": 29
+      },
+      {
+        "name": "Neon Lime",
+        "main": "#202020",
+        "accent": "#9BE564",
+        "stock": 0
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "160-180",
+        "maxLoadKg": 120,
+        "priceDelta": 0
+      },
+      {
+        "size": "XL",
+        "userHeightCm": "175-200",
+        "maxLoadKg": 150,
+        "priceDelta": 40
+      }
+    ],
+    "extras": [
+      {
+        "name": "Footrest",
+        "price": 39,
+        "stock": 18
+      },
+      {
+        "name": "Desk mat XXL",
+        "price": 24.9,
+        "stock": 55
+      },
+      {
+        "name": "Extra lumbar cushion",
+        "price": 14.5,
+        "stock": 70
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "44 - 52 cm",
+      "backrestHeight": "85 cm",
+      "recline": "90 - 155 degrees",
+      "gasLift": "Class 4",
+      "base": "Nylon 5-star, 66 cm",
+      "casters": "65 mm PU",
+      "weight": "22 kg"
+    },
+    "highlights": [
+      "4D adjustable armrests",
+      "Class 4 gas lift",
+      "Cold-cure foam seat",
+      "Tool kit and manual included"
+    ],
+    "imageHints": [
+      "gaming chair red black",
+      "gamer sitting setup desk",
+      "ergonomic chair back view"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 3,
+      "frameYears": 5
+    },
+    "assembly": {
+      "minutes": 25,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism",
+        "Bolt backrest",
+        "Click on armrests"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": false,
+      "returnShippingCost": 29
+    }
+  }
+}
