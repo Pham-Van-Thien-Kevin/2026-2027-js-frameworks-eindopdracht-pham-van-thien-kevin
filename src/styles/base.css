@@ -128,6 +128,13 @@ ul[class] {
   color: var(--bg);
 }
 
+.button:disabled {
+  border-color: var(--line);
+  background-color: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -13,6 +13,10 @@ const props = withDefaults(
   { priority: false, fit: 'cover', position: 'center' },
 )
 
+const emit = defineEmits<{
+  error: []
+}>()
+
 const hasError = ref(false)
 
 const loadingAttributes = computed<ImgHTMLAttributes>(() =>
@@ -34,6 +38,7 @@ watch(
 
 function onError() {
   hasError.value = true
+  emit('error')
 }
 </script>
 
