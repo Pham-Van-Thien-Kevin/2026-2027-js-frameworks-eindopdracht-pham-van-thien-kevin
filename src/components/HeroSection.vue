@@ -96,6 +96,7 @@ const collectionRoute = { name: 'home', hash: COLLECTION_HASH }
 
 @media (min-width: 64rem) {
   .hero {
+    width: 100%;
     min-height: 0;
     max-height: 100svh;
     aspect-ratio: 16 / 9;
