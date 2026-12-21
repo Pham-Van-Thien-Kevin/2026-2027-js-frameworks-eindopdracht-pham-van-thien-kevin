@@ -60,6 +60,10 @@ export function useCart() {
     items.value = items.value.filter((item) => item.key !== key)
   }
 
+  function clearCart() {
+    items.value = []
+  }
+
   function openCart() {
     isOpen.value = true
   }
@@ -76,6 +80,7 @@ export function useCart() {
     addItem,
     updateQuantity,
     removeItem,
+    clearCart,
     openCart,
     closeCart,
   }
