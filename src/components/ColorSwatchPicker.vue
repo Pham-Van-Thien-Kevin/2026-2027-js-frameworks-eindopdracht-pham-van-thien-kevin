@@ -52,7 +52,7 @@ function onSelect(name: string) {
             :disabled="!swatch.available"
             @change="onSelect(swatch.name)"
           />
-          <span class="swatch__chip" aria-hidden="true"></span>
+          <span class="swatch__chip color-chip" aria-hidden="true"></span>
           <span class="swatch__name">{{ swatch.name }}</span>
           <span v-if="!swatch.available" class="swatch__note">Sold out</span>
         </label>
@@ -100,9 +100,6 @@ function onSelect(name: string) {
 .swatch__chip {
   width: var(--space-6);
   height: var(--space-6);
-  border: var(--border);
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--swatch-main) 50%, var(--swatch-accent) 50%);
   transition: box-shadow var(--duration) var(--ease);
 }
 

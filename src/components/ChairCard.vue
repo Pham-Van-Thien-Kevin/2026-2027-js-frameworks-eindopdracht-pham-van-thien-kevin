@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
+import ColorDots from '@/components/ColorDots.vue'
 import ImageFrame from '@/components/ImageFrame.vue'
 import RatingStars from '@/components/RatingStars.vue'
 import StockBadge from '@/components/StockBadge.vue'
 import {
   getChairHeroAlt,
   getChairHeroUrl,
+  getChairImageUrl,
   getChairRoute,
   getChairStock,
 } from '@/composables/useChairs'
 import { useReveal } from '@/composables/useReveal'
-import { CARD_IMAGE_POSITION, IMAGE_RATIO } from '@/config/images'
+import { CARD_IMAGE_POSITION, GALLERY_VIEWS, IMAGE_RATIO } from '@/config/images'
 import type { Chair } from '@/types/chair'
-import { formatPrice } from '@/utils/format'
+import { formatList, formatPrice } from '@/utils/format'
 
 const props = withDefaults(
   defineProps<{
@@ -28,28 +30,42 @@ const { isRevealed } = useReveal(card)
 const detailRoute = computed(() => getChairRoute(props.chair))
 const imageUrl = computed(() => getChairHeroUrl(props.chair))
 const imageAlt = computed(() => getChairHeroAlt(props.chair))
+const hoverImageUrl = computed(() => getChairImageUrl(props.chair.id, GALLERY_VIEWS.side.file))
 const ratio = computed(() => (props.wide ? IMAGE_RATIO.wide : IMAGE_RATIO.card))
 const stock = computed(() => getChairStock(props.chair))
 const priceLabel = computed(
   () => `From ${formatPrice(props.chair.basePrice, props.chair.currency)}`,
 )
-const linkLabel = computed(() => `View ${props.chair.name}`)
+const colorNames = computed(() => formatList(props.chair.colorSchemes.map((scheme) => scheme.name)))
+const linkLabel = computed(() => `View ${props.chair.name}, available in ${colorNames.value}`)
 </script>
 
 <template>
   <article ref="card" class="card reveal" :class="{ 'is-revealed': isRevealed }">
     <RouterLink :to="detailRoute" class="card__link" :aria-label="linkLabel">
-      <ImageFrame
-        class="card__image"
-        :src="imageUrl"
-        :alt="imageAlt"
-        :ratio="ratio"
-        :position="CARD_IMAGE_POSITION"
-      />
+      <div class="card__media">
+        <ImageFrame
+          class="card__image"
+          :src="imageUrl"
+          :alt="imageAlt"
+          :ratio="ratio"
+          :position="CARD_IMAGE_POSITION"
+        />
+        <ImageFrame
+          v-if="hoverImageUrl"
+          class="card__image card__image--hover"
+          :src="hoverImageUrl"
+          alt=""
+          :ratio="ratio"
+          :position="CARD_IMAGE_POSITION"
+          aria-hidden="true"
+        />
+      </div>
       <div class="card__body">
         <p class="card__brand label">{{ chair.brand }}</p>
         <h3 class="card__name">{{ chair.name }}</h3>
         <p class="card__price">{{ priceLabel }}</p>
+        <ColorDots :schemes="chair.colorSchemes" />
         <div class="card__meta">
           <RatingStars :rating="chair.rating" :count="chair.reviewCount" />
           <StockBadge :stock="stock" />
@@ -64,6 +80,22 @@ const linkLabel = computed(() => `View ${props.chair.name}`)
   display: grid;
   gap: var(--space-4);
   text-decoration: none;
+}
+
+.card__media {
+  position: relative;
+}
+
+.card__image--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.card__link:hover .card__image--hover,
+.card__link:focus-visible .card__image--hover {
+  opacity: 1;
 }
 
 .card__image :deep(img) {
