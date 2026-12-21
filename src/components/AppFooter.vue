@@ -30,6 +30,7 @@ const currentYear = new Date().getFullYear()
 
 .site-footer__brand {
   font-family: var(--font-display);
+  font-weight: var(--weight-medium);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;

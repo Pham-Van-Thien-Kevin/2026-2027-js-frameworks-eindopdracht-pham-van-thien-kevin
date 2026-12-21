@@ -68,8 +68,6 @@ function onError() {
 }
 
 .frame__placeholder {
-  background:
-    radial-gradient(ellipse at 35% 40%, var(--surface), transparent 70%),
-    linear-gradient(160deg, var(--surface), var(--bg));
+  background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface) 90%, var(--text)));
 }
 </style>

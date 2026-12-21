@@ -47,6 +47,8 @@ const detailRoute = computed(() => ({
   min-height: var(--hero-min-height);
   overflow: hidden;
   isolation: isolate;
+  background-color: var(--ink);
+  color: var(--on-ink);
 }
 
 .hero__image {
@@ -68,7 +70,7 @@ const detailRoute = computed(() => ({
   z-index: -1;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--bg) 95%, transparent) 15%,
+    color-mix(in srgb, var(--ink) 95%, transparent) 15%,
     transparent 70%
   );
 }
@@ -84,12 +86,12 @@ const detailRoute = computed(() => ({
 }
 
 .hero__heading {
-  color: var(--accent);
+  color: var(--accent-on-ink);
 }
 
 .hero__brand {
   margin-top: var(--space-3);
-  color: var(--muted);
+  color: var(--muted-on-ink);
 }
 
 .hero__title {
@@ -97,25 +99,26 @@ const detailRoute = computed(() => ({
   font-size: var(--text-3xl);
   font-weight: var(--weight-light);
   line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
 .hero__tagline {
   font-size: var(--text-lg);
-  color: var(--text);
+  color: var(--on-ink);
 }
 
 .hero__link {
   margin-top: var(--space-3);
   padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--accent);
-  color: var(--accent);
+  border-bottom: 1px solid var(--accent-on-ink);
+  color: var(--accent-on-ink);
   text-decoration: none;
   transition: color var(--duration) var(--ease);
 }
 
 .hero__link:hover {
-  color: var(--text);
+  color: var(--on-ink);
 }
 
 @media (min-width: 64rem) {
@@ -131,8 +134,8 @@ const detailRoute = computed(() => ({
 
   .hero::after {
     background:
-      linear-gradient(to left, color-mix(in srgb, var(--bg) 85%, transparent) 20%, transparent 60%),
-      linear-gradient(to top, color-mix(in srgb, var(--bg) 80%, transparent), transparent 35%);
+      linear-gradient(to left, color-mix(in srgb, var(--ink) 85%, transparent) 20%, transparent 60%),
+      linear-gradient(to top, color-mix(in srgb, var(--ink) 80%, transparent), transparent 35%);
   }
 
   .hero__content {
