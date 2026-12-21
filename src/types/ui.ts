@@ -1,3 +1,10 @@
+import type { RouteLocationRaw } from 'vue-router'
+
+export interface NavLink {
+  label: string
+  to: RouteLocationRaw
+}
+
 export interface SelectOption {
   value: string
   label: string
@@ -18,6 +25,11 @@ export interface PriceBreakdown {
   total: number
   shippingCost: number
   shippingDays: number
+}
+
+export interface GalleryView {
+  file: string
+  description: string
 }
 
 export interface GalleryImage {

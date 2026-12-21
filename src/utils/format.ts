@@ -13,6 +13,13 @@ export function formatPrice(amount: number, currency: string): string {
   }).format(amount)
 }
 
+export function formatNumber(value: number, fractionDigits = 0): string {
+  return new Intl.NumberFormat(LOCALE, {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  }).format(value)
+}
+
 export function formatPriceDelta(amount: number, currency: string): string {
   return amount === 0 ? 'Included' : `+${formatPrice(amount, currency)}`
 }

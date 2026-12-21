@@ -1,6 +1,8 @@
 import type { Chair } from '@/types/chair'
 import type { InfoItem, StatItem } from '@/types/ui'
-import { formatPrice, pluralize } from '@/utils/format'
+import { formatNumber, formatPrice, pluralize } from '@/utils/format'
+
+const RATING_DIGITS = 1
 
 const PAYMENT_LABELS: Record<string, string> = {
   card: 'Credit or debit card',
@@ -65,4 +67,22 @@ export function getChairStats(chair: Chair): StatItem[] {
     stats.push({ label: 'Maximum load', value: `${Math.max(...loads)} kg` })
   }
   return stats
+}
+
+export function getCollectionStats(chairs: Chair[]): StatItem[] {
+  if (chairs.length === 0) {
+    return []
+  }
+  const reviews = chairs.reduce((sum, chair) => sum + chair.reviewCount, 0)
+  const ratingTotal = chairs.reduce((sum, chair) => sum + chair.rating, 0)
+  const frameYears = Math.max(...chairs.map((chair) => chair.warranty.frameYears))
+
+  return [
+    { label: 'Chairs in the collection', value: formatNumber(chairs.length) },
+    {
+      label: `Average rating from ${formatNumber(reviews)} reviews`,
+      value: `${formatNumber(ratingTotal / chairs.length, RATING_DIGITS)} / 5`,
+    },
+    { label: 'Longest frame warranty', value: pluralize(frameYears, 'year', 'years') },
+  ]
 }
