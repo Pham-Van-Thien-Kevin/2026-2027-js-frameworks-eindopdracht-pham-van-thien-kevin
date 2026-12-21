@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useTemplateRef } from 'vue'
+
 defineProps<{
   open: boolean
   controls: string
@@ -8,13 +10,22 @@ const emit = defineEmits<{
   toggle: []
 }>()
 
+const button = useTemplateRef<HTMLButtonElement>('button')
+
 function onToggle() {
   emit('toggle')
 }
+
+function focus() {
+  button.value?.focus()
+}
+
+defineExpose({ focus })
 </script>
 
 <template>
   <button
+    ref="button"
     type="button"
     class="icon-button"
     aria-label="Menu"

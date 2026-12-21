@@ -5,9 +5,11 @@ import { getChairHeroUrl, getChairRoute } from '@/composables/useChairs'
 import { CARD_IMAGE_POSITION, IMAGE_RATIO } from '@/config/images'
 import { CONFIGURE_HASH } from '@/config/site'
 import type { Chair } from '@/types/chair'
+import type { NavLink } from '@/types/ui'
 import { formatPrice } from '@/utils/format'
 
 const props = defineProps<{
+  links: NavLink[]
   chairs: Chair[]
 }>()
 
@@ -34,32 +36,43 @@ function onNavigate() {
 <template>
   <div class="menu">
     <div class="menu__inner container">
-      <slot />
-      <div class="menu__intro">
-        <p class="menu__title">Flagships</p>
-        <p class="menu__text">Our most considered chairs, each one ready to configure.</p>
+      <nav class="menu__nav" aria-label="Main">
+        <ul class="menu__nav-list">
+          <li v-for="link in links" :key="link.label">
+            <RouterLink :to="link.to" class="menu__nav-link" @click="onNavigate">
+              {{ link.label }}
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="menu__flagships">
+        <div class="menu__intro">
+          <p class="menu__title label">Flagships</p>
+          <p class="menu__text">Our most considered chairs, each one ready to configure.</p>
+        </div>
+        <ul class="menu__list">
+          <li v-for="item in items" :key="item.id" class="menu__item">
+            <ImageFrame
+              class="menu__image"
+              :src="item.imageSrc"
+              alt=""
+              :ratio="IMAGE_RATIO.card"
+              :position="CARD_IMAGE_POSITION"
+            />
+            <p class="menu__name">{{ item.name }}</p>
+            <p class="menu__price">{{ item.priceLabel }}</p>
+            <div class="menu__links">
+              <RouterLink :to="item.configureRoute" class="menu__link" @click="onNavigate">
+                Configure<span class="visually-hidden"> the {{ item.name }}</span>
+              </RouterLink>
+              <RouterLink :to="item.discoverRoute" class="menu__link" @click="onNavigate">
+                Discover<span class="visually-hidden"> the {{ item.name }}</span>
+              </RouterLink>
+            </div>
+          </li>
+        </ul>
       </div>
-      <ul class="menu__list">
-        <li v-for="item in items" :key="item.id" class="menu__item">
-          <ImageFrame
-            class="menu__image"
-            :src="item.imageSrc"
-            alt=""
-            :ratio="IMAGE_RATIO.card"
-            :position="CARD_IMAGE_POSITION"
-          />
-          <p class="menu__name">{{ item.name }}</p>
-          <p class="menu__price">{{ item.priceLabel }}</p>
-          <div class="menu__links">
-            <RouterLink :to="item.configureRoute" class="menu__link" @click="onNavigate">
-              Configure<span class="visually-hidden"> the {{ item.name }}</span>
-            </RouterLink>
-            <RouterLink :to="item.discoverRoute" class="menu__link" @click="onNavigate">
-              Discover<span class="visually-hidden"> the {{ item.name }}</span>
-            </RouterLink>
-          </div>
-        </li>
-      </ul>
     </div>
   </div>
 </template>
@@ -78,16 +91,40 @@ function onNavigate() {
   padding-block: var(--space-5) var(--space-6);
 }
 
-.menu__intro {
+.menu__nav {
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border);
+}
+
+.menu__nav-list {
   display: grid;
-  align-content: end;
   gap: var(--space-2);
 }
 
-.menu__title {
+.menu__nav-link {
   font-size: var(--text-xl);
   font-weight: var(--weight-light);
   line-height: var(--leading-tight);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.menu__nav-link:hover {
+  color: var(--accent);
+}
+
+.menu__flagships {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.menu__intro {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.menu__title {
+  color: var(--accent);
 }
 
 .menu__text {
@@ -140,7 +177,15 @@ function onNavigate() {
 
 @media (min-width: 64rem) {
   .menu__inner {
-    grid-template-columns: 1fr 4fr;
+    grid-template-columns: 1fr 3fr;
+    gap: var(--space-6);
+  }
+
+  .menu__nav {
+    padding-right: var(--space-5);
+    padding-bottom: 0;
+    border-right: var(--border);
+    border-bottom: 0;
   }
 }
 </style>
