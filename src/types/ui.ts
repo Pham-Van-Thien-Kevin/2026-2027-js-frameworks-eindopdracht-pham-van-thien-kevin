@@ -25,6 +25,11 @@ export interface GalleryImage {
   alt: string
 }
 
+export interface StatItem {
+  label: string
+  value: string
+}
+
 export interface InfoItem {
   title: string
   lines: string[]
