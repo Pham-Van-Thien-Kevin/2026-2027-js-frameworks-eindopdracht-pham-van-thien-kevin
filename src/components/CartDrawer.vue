@@ -74,8 +74,7 @@ function onRemove(key: string) {
           <span>{{ subtotalLabel }}</span>
         </p>
         <p class="drawer__note">
-          Shipping is calculated per chair. This is a demo shop: nothing will be ordered or
-          charged.
+          Shipping is calculated per chair. This is a demo shop: nothing will be ordered or charged.
         </p>
       </footer>
     </div>
@@ -101,7 +100,7 @@ function onRemove(key: string) {
 }
 
 .drawer::backdrop {
-  background-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  background-color: var(--backdrop);
 }
 
 .drawer__panel {

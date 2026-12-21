@@ -28,7 +28,7 @@ const { items, isOpen, subtotal, removeItem, closeCart } = useCart()
   position: absolute;
   top: var(--space-3);
   left: var(--gutter);
-  z-index: 10;
+  z-index: var(--z-skip-link);
   padding: var(--space-2) var(--space-3);
   background-color: var(--accent);
   color: var(--bg);
