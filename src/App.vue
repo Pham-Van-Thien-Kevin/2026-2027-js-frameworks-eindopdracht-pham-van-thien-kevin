@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue'
 import AppHeader from '@/components/AppHeader.vue'
+import CartDrawer from '@/components/CartDrawer.vue'
+import { useCart } from '@/composables/useCart'
+
+const { items, isOpen, subtotal, removeItem, closeCart } = useCart()
 </script>
 
 <template>
@@ -10,6 +14,13 @@ import AppHeader from '@/components/AppHeader.vue'
     <RouterView />
   </main>
   <AppFooter />
+  <CartDrawer
+    :open="isOpen"
+    :items="items"
+    :subtotal="subtotal"
+    @close="closeCart"
+    @remove="removeItem"
+  />
 </template>
 
 <style scoped>
