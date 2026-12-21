@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import ImageFrame from '@/components/ImageFrame.vue'
+import StatList from '@/components/StatList.vue'
 import { getChairHeroAlt, getChairHeroUrl, getChairRoute } from '@/composables/useChairs'
 import { IMAGE_RATIO } from '@/config/images'
 import { CONFIGURE_HASH } from '@/config/site'
@@ -74,7 +75,7 @@ function onKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <section class="showcase" aria-labelledby="showcase-heading">
+  <section id="flagships" class="showcase" aria-labelledby="showcase-heading">
     <div class="showcase__header container">
       <p class="showcase__eyebrow label">Flagships</p>
       <h2 id="showcase-heading" class="showcase__heading">The pinnacle of the collection</h2>
@@ -117,12 +118,7 @@ function onKeydown(event: KeyboardEvent) {
         :ratio="IMAGE_RATIO.wide"
       />
 
-      <dl class="showcase__stats">
-        <div v-for="stat in panel.stats" :key="stat.label" class="showcase__stat">
-          <dt class="showcase__stat-label">{{ stat.label }}</dt>
-          <dd class="showcase__stat-value">{{ stat.value }}</dd>
-        </div>
-      </dl>
+      <StatList class="showcase__stats" :stats="panel.stats" />
 
       <div class="showcase__actions">
         <RouterLink :to="panel.discoverRoute" class="button">
@@ -229,30 +225,8 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .showcase__stats {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  gap: var(--space-4);
   width: 100%;
   max-width: var(--container-max);
-}
-
-.showcase__stat {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: var(--space-1);
-}
-
-.showcase__stat-label {
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-.showcase__stat-value {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: var(--weight-light);
-  font-variant-numeric: tabular-nums;
 }
 
 .showcase__actions {
@@ -260,12 +234,6 @@ function onKeydown(event: KeyboardEvent) {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-3);
-}
-
-@media (min-width: 48rem) {
-  .showcase__stat-value {
-    font-size: var(--text-xl);
-  }
 }
 
 @keyframes showcase-in {
