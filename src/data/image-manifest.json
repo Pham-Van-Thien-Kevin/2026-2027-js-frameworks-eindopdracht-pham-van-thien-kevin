@@ -1,4 +1,25 @@
 {
+  "gc-a12": [
+    "hero.jpg"
+  ],
+  "gc-h7": [
+    "hero.jpg"
+  ],
+  "gc-k2": [
+    "hero.jpg"
+  ],
+  "gc-l6": [
+    "hero.jpg"
+  ],
+  "gc-m8": [
+    "hero.jpg"
+  ],
+  "gc-n4": [
+    "hero.jpg"
+  ],
+  "gc-o3": [
+    "hero.jpg"
+  ],
   "gc-r7": [
     "arctic-blue.jpg",
     "carbon-red.jpg",
@@ -9,5 +30,14 @@
     "hero.jpg",
     "neon-lime.jpg",
     "stealth.jpg"
+  ],
+  "gc-s9": [
+    "hero.jpg"
+  ],
+  "gc-t1": [
+    "hero.jpg"
+  ],
+  "gc-v5": [
+    "hero.jpg"
   ]
 }
