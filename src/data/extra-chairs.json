@@ -1,5 +1,255 @@
 [
   {
+    "id": "GC-A12",
+    "name": "Aurelian A12 Executive",
+    "brand": "Halvard & Co",
+    "tagline": "Hand-stitched calm for long evenings.",
+    "description": "A full-grain leather executive chair with a hand-stitched diamond quilt and a polished aluminium base. A synchro-tilt mechanism moves seat and backrest in balance, so posture stays natural while you lean back. Built for players who want a chair that belongs in a study as much as at a desk.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 1290,
+    "currency": "EUR",
+    "rating": 4.8,
+    "reviewCount": 214,
+    "tags": [
+      "premium",
+      "leather",
+      "ergonomic",
+      "office"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 0,
+      "days": 10,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Full-grain leather",
+        "priceDelta": 0,
+        "stock": 9
+      },
+      {
+        "material": "Nubuck leather",
+        "priceDelta": 180,
+        "stock": 4
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Cognac",
+        "main": "#6B3A21",
+        "accent": "#C8B58A",
+        "stock": 7
+      },
+      {
+        "name": "Onyx",
+        "main": "#121212",
+        "accent": "#8A8F95",
+        "stock": 5
+      },
+      {
+        "name": "Bordeaux",
+        "main": "#4A1420",
+        "accent": "#B89B6A",
+        "stock": 0
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "165-190",
+        "maxLoadKg": 140,
+        "priceDelta": 0
+      }
+    ],
+    "extras": [
+      {
+        "name": "Leather care kit",
+        "price": 49,
+        "stock": 20
+      },
+      {
+        "name": "Wool footrest",
+        "price": 129,
+        "stock": 6
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "46 - 54 cm",
+      "backrestHeight": "88 cm",
+      "recline": "95 - 125 degrees",
+      "gasLift": "Class 4",
+      "base": "Polished aluminium 5-star, 70 cm",
+      "casters": "60 mm soft-tread",
+      "weight": "27 kg"
+    },
+    "highlights": [
+      "Hand-stitched full-grain leather",
+      "Synchro-tilt mechanism",
+      "Polished aluminium base",
+      "Free white-glove delivery"
+    ],
+    "imageHints": [
+      "brown leather executive chair",
+      "quilted leather backrest detail"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 5,
+      "frameYears": 10
+    },
+    "assembly": {
+      "minutes": 15,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Lower seat onto lift"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": true,
+      "returnShippingCost": 0
+    }
+  },
+  {
+    "id": "GC-N4",
+    "name": "Nordvik Atelier N4",
+    "brand": "Nordvik",
+    "tagline": "Scandinavian lines, tournament endurance.",
+    "description": "A slim, upholstered chair with a curved oak-veneer back shell and a wool-blend cover. Pocket springs under the seat foam spread pressure evenly during long sessions. The quiet silhouette fits a living room without looking like a cockpit.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 649,
+    "currency": "EUR",
+    "rating": 4.6,
+    "reviewCount": 388,
+    "tags": [
+      "ergonomic",
+      "office",
+      "premium",
+      "lumbar"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 0,
+      "days": 7,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Wool blend",
+        "priceDelta": 0,
+        "stock": 26
+      },
+      {
+        "material": "Boucle",
+        "priceDelta": 60,
+        "stock": 0
+      },
+      {
+        "material": "Aniline leather",
+        "priceDelta": 220,
+        "stock": 8
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Fjord Grey",
+        "main": "#5E656B",
+        "accent": "#D9D4CA",
+        "stock": 18
+      },
+      {
+        "name": "Birch",
+        "main": "#D8CFC0",
+        "accent": "#8C6E4E",
+        "stock": 11
+      },
+      {
+        "name": "Pine Night",
+        "main": "#1F2B26",
+        "accent": "#A8B5A0",
+        "stock": 6
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "160-180",
+        "maxLoadKg": 120,
+        "priceDelta": 0
+      },
+      {
+        "size": "Tall",
+        "userHeightCm": "178-198",
+        "maxLoadKg": 130,
+        "priceDelta": 50
+      }
+    ],
+    "extras": [
+      {
+        "name": "Oak armrest caps",
+        "price": 59,
+        "stock": 14
+      },
+      {
+        "name": "Wool lumbar pillow",
+        "price": 35,
+        "stock": 30
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "43 - 51 cm",
+      "backrestHeight": "80 cm",
+      "recline": "90 - 130 degrees",
+      "gasLift": "Class 4",
+      "base": "Matte steel 5-star, 66 cm",
+      "casters": "60 mm PU",
+      "weight": "19 kg"
+    },
+    "highlights": [
+      "Oak-veneer back shell",
+      "Pocket-spring seat",
+      "Wool-blend upholstery",
+      "Adjustable lumbar curve"
+    ],
+    "imageHints": [
+      "scandinavian grey desk chair",
+      "oak veneer chair back"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 5,
+      "frameYears": 7
+    },
+    "assembly": {
+      "minutes": 20,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism",
+        "Bolt backrest"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": true,
+      "returnShippingCost": 0
+    }
+  },
+  {
     "id": "GC-S9",
     "name": "Solenne Pro S9",
     "brand": "Maison Solenne",
@@ -133,6 +383,356 @@
     }
   },
   {
+    "id": "GC-K2",
+    "name": "Kestrel K2 Lite",
+    "brand": "Kestrel Works",
+    "tagline": "Honest support for a first setup.",
+    "description": "A compact gaming chair for smaller rooms and lighter frames. A breathable fabric cover and medium-firm foam keep things comfortable without unnecessary bulk. Fixed armrests and a simple tilt lock keep the price low and the assembly quick.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 189,
+    "currency": "EUR",
+    "rating": 4.1,
+    "reviewCount": 1264,
+    "tags": [
+      "gaming",
+      "compact",
+      "office"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 15,
+      "days": 4,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Breathable fabric",
+        "priceDelta": 0,
+        "stock": 120
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Graphite",
+        "main": "#2A2D31",
+        "accent": "#6C737A",
+        "stock": 80
+      },
+      {
+        "name": "Sand",
+        "main": "#CFC6B4",
+        "accent": "#7E7464",
+        "stock": 42
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Compact",
+        "userHeightCm": "150-172",
+        "maxLoadKg": 100,
+        "priceDelta": 0
+      }
+    ],
+    "extras": [
+      {
+        "name": "Lumbar cushion",
+        "price": 14.5,
+        "stock": 90
+      },
+      {
+        "name": "Floor protector mat",
+        "price": 29,
+        "stock": 60
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "42 - 50 cm",
+      "backrestHeight": "74 cm",
+      "recline": "90 - 120 degrees",
+      "gasLift": "Class 3",
+      "base": "Nylon 5-star, 62 cm",
+      "casters": "50 mm nylon",
+      "weight": "14 kg"
+    },
+    "highlights": [
+      "Compact footprint",
+      "Breathable fabric",
+      "Ten-minute assembly"
+    ],
+    "imageHints": [
+      "small grey gaming chair",
+      "compact desk setup"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 2,
+      "frameYears": 3
+    },
+    "assembly": {
+      "minutes": 10,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism"
+      ]
+    },
+    "returnPolicy": {
+      "days": 14,
+      "freeReturns": false,
+      "returnShippingCost": 19
+    }
+  },
+  {
+    "id": "GC-V5",
+    "name": "Vantor Edge V5",
+    "brand": "Vantor",
+    "tagline": "Sharp posture for competitive nights.",
+    "description": "A firm, high-back racing chair with wide side bolsters that keep you centred during intense matches. Cold-cure foam keeps its shape, and 3D armrests slide forward to support your forearms at the keyboard. A rocking mode lets you unwind between rounds.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 349,
+    "currency": "EUR",
+    "rating": 4.4,
+    "reviewCount": 943,
+    "tags": [
+      "gaming",
+      "recline",
+      "lumbar"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 19,
+      "days": 5,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "PU leather",
+        "priceDelta": 0,
+        "stock": 54
+      },
+      {
+        "material": "Breathable fabric",
+        "priceDelta": 20,
+        "stock": 31
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Ember",
+        "main": "#1B1B1B",
+        "accent": "#E0612B",
+        "stock": 22
+      },
+      {
+        "name": "Glacier",
+        "main": "#DDE3E8",
+        "accent": "#3B6E91",
+        "stock": 14
+      },
+      {
+        "name": "Shadow",
+        "main": "#0E0E0E",
+        "accent": "#3A3A3A",
+        "stock": 35
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "160-180",
+        "maxLoadKg": 120,
+        "priceDelta": 0
+      },
+      {
+        "size": "XL",
+        "userHeightCm": "175-200",
+        "maxLoadKg": 150,
+        "priceDelta": 35
+      }
+    ],
+    "extras": [
+      {
+        "name": "Retractable footrest",
+        "price": 35,
+        "stock": 0
+      },
+      {
+        "name": "Headrest pillow",
+        "price": 19,
+        "stock": 48
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "44 - 53 cm",
+      "backrestHeight": "84 cm",
+      "recline": "90 - 155 degrees",
+      "gasLift": "Class 4",
+      "base": "Steel 5-star, 68 cm",
+      "casters": "65 mm PU",
+      "weight": "21 kg"
+    },
+    "highlights": [
+      "3D armrests",
+      "Rocking mode",
+      "Cold-cure foam",
+      "Wide side bolsters"
+    ],
+    "imageHints": [
+      "black orange racing chair",
+      "gaming chair reclined"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 3,
+      "frameYears": 5
+    },
+    "assembly": {
+      "minutes": 25,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism",
+        "Bolt backrest",
+        "Click on armrests"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": false,
+      "returnShippingCost": 25
+    }
+  },
+  {
+    "id": "GC-M8",
+    "name": "Meridian Lounge M8",
+    "brand": "Meridian Studio",
+    "tagline": "The flagship for those who play slowly.",
+    "description": "A low, wide lounge chair with a cantilevered aluminium frame and a full-length leather cushion. A motorised recline glides from upright to nearly flat with one touch. Designed for strategy players, streamers and anyone who spends whole evenings in one seat.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 1490,
+    "currency": "EUR",
+    "rating": 4.9,
+    "reviewCount": 96,
+    "tags": [
+      "premium",
+      "leather",
+      "recline",
+      "streaming"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 0,
+      "days": 14,
+      "assemblyRequired": false
+    },
+    "upholstery": [
+      {
+        "material": "Semi-aniline leather",
+        "priceDelta": 0,
+        "stock": 5
+      },
+      {
+        "material": "Cashmere blend",
+        "priceDelta": 260,
+        "stock": 2
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Champagne",
+        "main": "#C8B58A",
+        "accent": "#EDE9E1",
+        "stock": 3
+      },
+      {
+        "name": "Espresso",
+        "main": "#2B1D16",
+        "accent": "#9A7B5B",
+        "stock": 4
+      },
+      {
+        "name": "Slate",
+        "main": "#3A4047",
+        "accent": "#B8BEC4",
+        "stock": 0
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "165-195",
+        "maxLoadKg": 150,
+        "priceDelta": 0
+      }
+    ],
+    "extras": [
+      {
+        "name": "Matching ottoman",
+        "price": 390,
+        "stock": 3
+      },
+      {
+        "name": "Wireless charging armrest",
+        "price": 89,
+        "stock": 0
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "40 - 46 cm",
+      "backrestHeight": "92 cm",
+      "recline": "100 - 170 degrees",
+      "gasLift": "Electric actuator",
+      "base": "Cantilevered aluminium",
+      "casters": "None, felt glides",
+      "weight": "38 kg"
+    },
+    "highlights": [
+      "Motorised recline",
+      "Cantilevered aluminium frame",
+      "Delivered fully assembled",
+      "Free white-glove delivery"
+    ],
+    "imageHints": [
+      "champagne leather lounge chair",
+      "reclined lounge chair streaming"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 5,
+      "frameYears": 15
+    },
+    "assembly": {
+      "minutes": 5,
+      "people": 1,
+      "toolsIncluded": false,
+      "steps": [
+        "Unpack and place the chair",
+        "Connect the power cable"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": true,
+      "returnShippingCost": 0
+    }
+  },
+  {
     "id": "GC-O3",
     "name": "Obsidian Core O3",
     "brand": "Obsidian Labs",
@@ -244,6 +844,394 @@
       "days": 30,
       "freeReturns": false,
       "returnShippingCost": 29
+    }
+  },
+  {
+    "id": "GC-L6",
+    "name": "Lumen Mesh L6",
+    "brand": "Lumen Ergonomics",
+    "tagline": "Cool air through every hour.",
+    "description": "A fully meshed ergonomic chair with a suspended seat and an adjustable lumbar frame. The elastomer mesh breathes in warm rooms and flexes with small movements. Seat depth, armrest width and headrest angle all adjust to fit your body precisely.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 429,
+    "currency": "EUR",
+    "rating": 4.6,
+    "reviewCount": 1105,
+    "tags": [
+      "ergonomic",
+      "mesh",
+      "office",
+      "lumbar"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 0,
+      "days": 5,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Elastomer mesh",
+        "priceDelta": 0,
+        "stock": 64
+      },
+      {
+        "material": "Mesh back with knit seat",
+        "priceDelta": 30,
+        "stock": 22
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Charcoal",
+        "main": "#2E3135",
+        "accent": "#8A8F95",
+        "stock": 40
+      },
+      {
+        "name": "Cloud",
+        "main": "#E4E5E3",
+        "accent": "#A9AEB2",
+        "stock": 16
+      },
+      {
+        "name": "Sage",
+        "main": "#7D8B78",
+        "accent": "#D4D8CF",
+        "stock": 0
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "158-182",
+        "maxLoadKg": 125,
+        "priceDelta": 0
+      },
+      {
+        "size": "Large",
+        "userHeightCm": "175-198",
+        "maxLoadKg": 150,
+        "priceDelta": 40
+      }
+    ],
+    "extras": [
+      {
+        "name": "Adjustable headrest",
+        "price": 59,
+        "stock": 33
+      },
+      {
+        "name": "Coat hanger",
+        "price": 19,
+        "stock": 50
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "43 - 52 cm",
+      "backrestHeight": "68 cm",
+      "recline": "95 - 128 degrees",
+      "gasLift": "Class 4",
+      "base": "Aluminium 5-star, 68 cm",
+      "casters": "60 mm soft-tread",
+      "weight": "18 kg"
+    },
+    "highlights": [
+      "Fully breathable mesh",
+      "Adjustable seat depth",
+      "Dynamic lumbar frame",
+      "Free shipping"
+    ],
+    "imageHints": [
+      "grey mesh office chair",
+      "mesh backrest close up"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 5,
+      "frameYears": 12
+    },
+    "assembly": {
+      "minutes": 20,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism",
+        "Bolt backrest",
+        "Click on armrests"
+      ]
+    },
+    "returnPolicy": {
+      "days": 60,
+      "freeReturns": true,
+      "returnShippingCost": 0
+    }
+  },
+  {
+    "id": "GC-T1",
+    "name": "Tessera Classic T1",
+    "brand": "Tessera",
+    "tagline": "A timeless seat for everyday play.",
+    "description": "A balanced all-rounder with a medium-firm seat, a removable lumbar cushion and 2D armrests. The tailored fabric cover is removable and washable. A good match for players who share one desk between work and games.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 279,
+    "currency": "EUR",
+    "rating": 4.3,
+    "reviewCount": 689,
+    "tags": [
+      "gaming",
+      "office",
+      "lumbar"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 15,
+      "days": 5,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Washable fabric",
+        "priceDelta": 0,
+        "stock": 58
+      },
+      {
+        "material": "PU leather",
+        "priceDelta": 25,
+        "stock": 0
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Ink",
+        "main": "#1C2230",
+        "accent": "#6E7891",
+        "stock": 30
+      },
+      {
+        "name": "Stone",
+        "main": "#A49E94",
+        "accent": "#5B564F",
+        "stock": 25
+      },
+      {
+        "name": "Olive",
+        "main": "#4B4F36",
+        "accent": "#B5B08A",
+        "stock": 12
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "160-180",
+        "maxLoadKg": 115,
+        "priceDelta": 0
+      },
+      {
+        "size": "XL",
+        "userHeightCm": "175-198",
+        "maxLoadKg": 140,
+        "priceDelta": 30
+      }
+    ],
+    "extras": [
+      {
+        "name": "Spare washable cover",
+        "price": 49,
+        "stock": 21
+      },
+      {
+        "name": "Footrest",
+        "price": 39,
+        "stock": 17
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "44 - 52 cm",
+      "backrestHeight": "80 cm",
+      "recline": "90 - 135 degrees",
+      "gasLift": "Class 3",
+      "base": "Nylon 5-star, 65 cm",
+      "casters": "60 mm PU",
+      "weight": "18 kg"
+    },
+    "highlights": [
+      "Washable cover",
+      "Removable lumbar cushion",
+      "2D armrests"
+    ],
+    "imageHints": [
+      "navy fabric gaming chair",
+      "chair at shared work desk"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 2,
+      "frameYears": 5
+    },
+    "assembly": {
+      "minutes": 20,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism",
+        "Bolt backrest"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": false,
+      "returnShippingCost": 19
+    }
+  },
+  {
+    "id": "GC-H7",
+    "name": "Helix Studio H7",
+    "brand": "Helix",
+    "tagline": "Made for the camera, built for the marathon.",
+    "description": "A streaming chair with a low-profile backrest that keeps your face in frame and a quiet mechanism that never squeaks on a live microphone. Dense seat foam and a waterfall seat edge reduce pressure behind the knees. Soft-tread casters glide silently on hard floors.",
+    "category": "Furniture > Office & Gaming Chairs",
+    "basePrice": 749,
+    "currency": "EUR",
+    "rating": 4.6,
+    "reviewCount": 274,
+    "tags": [
+      "streaming",
+      "ergonomic",
+      "premium",
+      "recline"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 0,
+      "days": 9,
+      "assemblyRequired": true
+    },
+    "upholstery": [
+      {
+        "material": "Velvet",
+        "priceDelta": 0,
+        "stock": 13
+      },
+      {
+        "material": "Vegan leather",
+        "priceDelta": 50,
+        "stock": 19
+      },
+      {
+        "material": "Boucle",
+        "priceDelta": 90,
+        "stock": 0
+      }
+    ],
+    "colorSchemes": [
+      {
+        "name": "Deep Teal",
+        "main": "#123A3E",
+        "accent": "#7FB7B0",
+        "stock": 10
+      },
+      {
+        "name": "Plum",
+        "main": "#3A1F33",
+        "accent": "#C49BB8",
+        "stock": 8
+      },
+      {
+        "name": "Oat",
+        "main": "#D9CDB8",
+        "accent": "#8C7A5E",
+        "stock": 14
+      }
+    ],
+    "sizeFit": [
+      {
+        "size": "Regular",
+        "userHeightCm": "160-185",
+        "maxLoadKg": 130,
+        "priceDelta": 0
+      },
+      {
+        "size": "XL",
+        "userHeightCm": "180-205",
+        "maxLoadKg": 160,
+        "priceDelta": 60
+      }
+    ],
+    "extras": [
+      {
+        "name": "Silent caster upgrade",
+        "price": 49,
+        "stock": 26
+      },
+      {
+        "name": "Velvet neck pillow",
+        "price": 39,
+        "stock": 15
+      },
+      {
+        "name": "Cable management clip",
+        "price": 12,
+        "stock": 80
+      }
+    ],
+    "specifications": {
+      "seatHeightRange": "44 - 53 cm",
+      "backrestHeight": "76 cm",
+      "recline": "90 - 140 degrees",
+      "gasLift": "Class 4",
+      "base": "Aluminium 5-star, 68 cm",
+      "casters": "65 mm soft-tread",
+      "weight": "22 kg"
+    },
+    "highlights": [
+      "Camera-friendly backrest",
+      "Silent mechanism",
+      "Waterfall seat edge",
+      "Free shipping"
+    ],
+    "imageHints": [
+      "teal velvet streaming chair",
+      "streamer desk setup"
+    ],
+    "paymentOptions": [
+      "card",
+      "bancontact",
+      "paypal"
+    ],
+    "warranty": {
+      "years": 4,
+      "frameYears": 8
+    },
+    "assembly": {
+      "minutes": 25,
+      "people": 1,
+      "toolsIncluded": true,
+      "steps": [
+        "Attach casters to base",
+        "Mount gas lift",
+        "Fix seat to mechanism",
+        "Bolt backrest",
+        "Click on armrests"
+      ]
+    },
+    "returnPolicy": {
+      "days": 30,
+      "freeReturns": true,
+      "returnShippingCost": 0
     }
   }
 ]
