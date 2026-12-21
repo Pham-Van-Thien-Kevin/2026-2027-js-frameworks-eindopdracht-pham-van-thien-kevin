@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import AddToCart from '@/components/AddToCart.vue'
 import AssemblySteps from '@/components/AssemblySteps.vue'
 import ChairCard from '@/components/ChairCard.vue'
 import ColorSwatchPicker from '@/components/ColorSwatchPicker.vue'
@@ -10,9 +11,9 @@ import OptionSelector from '@/components/OptionSelector.vue'
 import PriceSummary from '@/components/PriceSummary.vue'
 import ProductGallery from '@/components/ProductGallery.vue'
 import RatingStars from '@/components/RatingStars.vue'
-import ReserveAction from '@/components/ReserveAction.vue'
 import SpecsTable from '@/components/SpecsTable.vue'
 import { getGalleryImages, useChairs } from '@/composables/useChairs'
+import { useCart } from '@/composables/useCart'
 import { useConfigurator } from '@/composables/useConfigurator'
 import { getChairInfoItems } from '@/utils/chair-info'
 import { formatPrice } from '@/utils/format'
@@ -22,6 +23,7 @@ const RELATED_COUNT = 3
 const route = useRoute()
 const router = useRouter()
 const { getChairById, getRelatedChairs } = useChairs()
+const { addItem, openCart } = useCart()
 
 const chairId = computed(() => String(route.params.id))
 const chair = computed(() => getChairById(chairId.value))
@@ -50,6 +52,23 @@ const infoItems = computed(() => (chair.value ? getChairInfoItems(chair.value) :
 const relatedChairs = computed(() =>
   chair.value ? getRelatedChairs(chair.value, RELATED_COUNT) : [],
 )
+
+function addToCart() {
+  if (!chair.value || !breakdown.value) {
+    return
+  }
+
+  addItem({
+    chairId: chair.value.id,
+    name: chair.value.name,
+    brand: chair.value.brand,
+    configuration: summary.value,
+    unitPrice: breakdown.value.total,
+    currency: breakdown.value.currency,
+    imageSrc: galleryImages.value[0]?.src ?? null,
+  })
+  openCart()
+}
 
 watch(
   chairId,
@@ -110,7 +129,7 @@ watch(
           @toggle="toggleExtra"
         />
         <PriceSummary :breakdown="breakdown" />
-        <ReserveAction :available="chair.inStock" :summary="summary" :total="totalLabel" />
+        <AddToCart :key="chair.id" :available="chair.inStock" @add="addToCart" />
       </div>
     </div>
 
