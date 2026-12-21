@@ -3,7 +3,7 @@ import { computed, ref, watch, type ImgHTMLAttributes } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    src: string
+    src: string | null
     alt: string
     ratio: string
     priority?: boolean
@@ -13,6 +13,10 @@ const props = withDefaults(
   { priority: false, fit: 'cover', position: 'center' },
 )
 
+const emit = defineEmits<{
+  error: []
+}>()
+
 const hasError = ref(false)
 
 const loadingAttributes = computed<ImgHTMLAttributes>(() =>
@@ -20,6 +24,8 @@ const loadingAttributes = computed<ImgHTMLAttributes>(() =>
     ? { loading: 'eager', fetchpriority: 'high' }
     : { loading: 'lazy', decoding: 'async' },
 )
+
+const visibleSrc = computed(() => (hasError.value ? null : props.src))
 
 const imageStyle = computed(() => ({ objectFit: props.fit, objectPosition: props.position }))
 
@@ -32,21 +38,22 @@ watch(
 
 function onError() {
   hasError.value = true
+  emit('error')
 }
 </script>
 
 <template>
   <div class="frame" :style="{ aspectRatio: ratio }">
-    <div v-if="hasError" class="frame__placeholder" role="img" :aria-label="alt"></div>
     <img
-      v-else
+      v-if="visibleSrc"
       class="frame__image"
-      :src="src"
+      :src="visibleSrc"
       :alt="alt"
       v-bind="loadingAttributes"
       :style="imageStyle"
       @error="onError"
     />
+    <div v-else class="frame__placeholder" role="img" :aria-label="alt"></div>
   </div>
 </template>
 
@@ -66,8 +73,6 @@ function onError() {
 }
 
 .frame__placeholder {
-  background:
-    radial-gradient(ellipse at 35% 40%, var(--surface), transparent 70%),
-    linear-gradient(160deg, var(--surface), var(--bg));
+  background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface) 90%, var(--text)));
 }
 </style>

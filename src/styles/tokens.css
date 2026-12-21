@@ -1,15 +1,21 @@
 :root {
-  --bg: #0b0d0f;
-  --surface: #12161a;
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #ede9e1;
-  --muted: #8a8f95;
-  --accent: #c8b58a;
+  --bg: #f6f4ef;
+  --surface: #ece8e1;
+  --line: rgba(26, 26, 26, 0.12);
+  --text: #1a1a1a;
+  --muted: #5f5b55;
+  --accent: #7a6136;
 
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --ink: #121212;
+  --on-ink: #f6f4ef;
+  --muted-on-ink: #a8a49c;
+  --accent-on-ink: #c8b58a;
+
+  --font-display: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
   --weight-light: 300;
   --weight-regular: 400;
+  --weight-medium: 500;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -20,6 +26,7 @@
   --text-3xl: clamp(3rem, 2rem + 5vw, 6.5rem);
   --leading-tight: 1.1;
   --leading-body: 1.7;
+  --tracking-tight: -0.02em;
   --tracking-label: 0.2em;
 
   --space-1: 0.25rem;
@@ -47,4 +54,7 @@
   --hover-zoom: 1.03;
   --hero-min-height: 85svh;
   --measure: 34rem;
+  --option-min-width: 10rem;
+  --opacity-disabled: 0.35;
+  --opacity-muted: 0.6;
 }

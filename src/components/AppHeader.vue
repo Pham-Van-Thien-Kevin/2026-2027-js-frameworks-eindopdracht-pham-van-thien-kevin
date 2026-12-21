@@ -42,6 +42,7 @@ const navLinks = [
 
 .site-header__logo {
   font-family: var(--font-display);
+  font-weight: var(--weight-medium);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
