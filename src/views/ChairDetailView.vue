@@ -16,7 +16,7 @@ import { getGalleryImages, useChairs } from '@/composables/useChairs'
 import { useCart } from '@/composables/useCart'
 import { useConfigurator } from '@/composables/useConfigurator'
 import { getChairInfoItems } from '@/utils/chair-info'
-import { formatPrice } from '@/utils/format'
+import { formatPageTitle, formatPrice } from '@/utils/format'
 
 const RELATED_COUNT = 3
 
@@ -78,7 +78,9 @@ watch(
         query: route.query,
         hash: route.hash,
       })
+      return
     }
+    document.title = formatPageTitle(chair.value.name)
   },
   { immediate: true },
 )

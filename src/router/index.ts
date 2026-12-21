@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { formatPageTitle } from '@/utils/format'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,16 +18,19 @@ const router = createRouter({
       path: '/about',
       name: 'about',
       component: () => import('@/views/AboutView.vue'),
+      meta: { title: 'About' },
     },
     {
       path: '/checkout',
       name: 'checkout',
       component: () => import('@/views/CheckoutView.vue'),
+      meta: { title: 'Checkout' },
     },
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),
+      meta: { title: 'Page not found' },
     },
   ],
   scrollBehavior(to, from, savedPosition) {
@@ -41,6 +45,10 @@ const router = createRouter({
     }
     return { top: 0 }
   },
+})
+
+router.afterEach((to) => {
+  document.title = formatPageTitle(to.meta.title)
 })
 
 export default router

@@ -1,4 +1,4 @@
-import { LOCALE } from '@/config/site'
+import { LOCALE, SITE_NAME } from '@/config/site'
 
 const CENTS_DIGITS = 2
 
@@ -39,4 +39,8 @@ export function formatSpecLabel(key: string): string {
 
 export function formatList(items: string[]): string {
   return new Intl.ListFormat(LOCALE, { type: 'conjunction' }).format(items)
+}
+
+export function formatPageTitle(title?: string): string {
+  return title ? `${title} | ${SITE_NAME}` : SITE_NAME
 }
