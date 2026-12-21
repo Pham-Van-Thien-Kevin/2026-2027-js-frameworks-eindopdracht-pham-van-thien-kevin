@@ -107,7 +107,6 @@ export function useConfigurator(chair: Readonly<Ref<Chair | undefined>>) {
     selectedUpholstery,
     selectedSize,
     selectedExtras,
-    colorScheme,
     upholsteryOptions,
     sizeOptions,
     breakdown,

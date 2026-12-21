@@ -6,7 +6,6 @@ import type { GalleryImage } from '@/types/ui'
 
 const props = defineProps<{
   images: GalleryImage[]
-  glow?: string
 }>()
 
 const activeIndex = ref(0)
@@ -30,7 +29,6 @@ const thumbnails = computed(() =>
 )
 
 const hasThumbnails = computed(() => thumbnails.value.length > 1)
-const stageStyle = computed(() => (props.glow ? { '--glow': props.glow } : {}))
 
 watch(
   () => props.images,
@@ -52,15 +50,13 @@ function hideThumbnail(src: string | null) {
 
 <template>
   <div class="gallery">
-    <div class="gallery__stage" :style="stageStyle">
-      <ImageFrame
-        :src="activeSrc"
-        :alt="activeAlt"
-        :ratio="IMAGE_RATIO.podium"
-        fit="contain"
-        priority
-      />
-    </div>
+    <ImageFrame
+      :src="activeSrc"
+      :alt="activeAlt"
+      :ratio="IMAGE_RATIO.podium"
+      fit="contain"
+      priority
+    />
     <ul v-if="hasThumbnails" class="gallery__thumbs">
       <li v-for="(thumbnail, index) in thumbnails" :key="thumbnail.key">
         <button
@@ -87,13 +83,6 @@ function hideThumbnail(src: string | null) {
 .gallery {
   display: grid;
   gap: var(--space-3);
-}
-
-.gallery__stage {
-  --glow: transparent;
-  box-shadow: 0 var(--space-5) var(--space-7) calc(-1 * var(--space-5))
-    color-mix(in srgb, var(--glow) 45%, transparent);
-  transition: box-shadow var(--duration-slow) var(--ease);
 }
 
 .gallery__thumbs {
