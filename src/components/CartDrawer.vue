@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useTemplateRef, watch } from 'vue'
-import CartItemRow from '@/components/CartItemRow.vue'
+import CartItemList from '@/components/CartItemList.vue'
 import { CURRENCY } from '@/config/site'
 import type { CartItem } from '@/types/cart'
 import { formatPrice } from '@/utils/format'
@@ -21,6 +21,7 @@ const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 
 const hasItems = computed(() => props.items.length > 0)
 const subtotalLabel = computed(() => formatPrice(props.subtotal, CURRENCY))
+const checkoutRoute = { name: 'checkout' }
 
 watch(
   () => props.open,
@@ -66,11 +67,13 @@ function onUpdateQuantity(key: string, quantity: number) {
         <button type="button" class="drawer__close label" @click="onClose">Close</button>
       </header>
 
-      <ul v-if="hasItems" class="drawer__items">
-        <li v-for="item in items" :key="item.key">
-          <CartItemRow :item="item" @remove="onRemove" @update-quantity="onUpdateQuantity" />
-        </li>
-      </ul>
+      <CartItemList
+        v-if="hasItems"
+        class="drawer__items"
+        :items="items"
+        @remove="onRemove"
+        @update-quantity="onUpdateQuantity"
+      />
       <p v-else class="drawer__empty">Your cart is empty. Configure a chair to add it here.</p>
 
       <footer v-if="hasItems" class="drawer__footer">
@@ -81,6 +84,9 @@ function onUpdateQuantity(key: string, quantity: number) {
         <p class="drawer__note">
           Shipping is calculated per chair. This is a demo shop: nothing will be ordered or charged.
         </p>
+        <RouterLink :to="checkoutRoute" class="button button--solid" @click="onClose">
+          Checkout
+        </RouterLink>
       </footer>
     </div>
   </dialog>
