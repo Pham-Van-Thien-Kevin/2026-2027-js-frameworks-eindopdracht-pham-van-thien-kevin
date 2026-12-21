@@ -33,7 +33,6 @@ const {
   selectedUpholstery,
   selectedSize,
   selectedExtras,
-  colorScheme,
   upholsteryOptions,
   sizeOptions,
   breakdown,
@@ -44,7 +43,6 @@ const {
 const galleryImages = computed(() =>
   chair.value ? getGalleryImages(chair.value, selectedColor.value) : [],
 )
-const glowColor = computed(() => colorScheme.value?.accent)
 const totalLabel = computed(() =>
   breakdown.value ? formatPrice(breakdown.value.total, breakdown.value.currency) : '',
 )
@@ -90,7 +88,7 @@ watch(
   <article v-if="chair && breakdown" class="detail">
     <div class="detail__top container">
       <div class="detail__media">
-        <ProductGallery :images="galleryImages" :glow="glowColor" />
+        <ProductGallery :images="galleryImages" />
       </div>
 
       <div id="configure" class="detail__config">

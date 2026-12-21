@@ -185,6 +185,12 @@ ul[class] {
   stroke-width: var(--icon-stroke);
 }
 
+.color-chip {
+  border: var(--border);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--swatch-main) 50%, var(--swatch-accent) 50%);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

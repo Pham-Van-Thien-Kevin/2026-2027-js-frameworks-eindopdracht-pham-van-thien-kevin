@@ -42,7 +42,7 @@ const collectionRoute = { name: 'home', hash: COLLECTION_HASH }
   position: relative;
   display: grid;
   min-height: var(--hero-min-height);
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   background-color: var(--ink);
   color: var(--on-ink);
@@ -132,6 +132,12 @@ const collectionRoute = { name: 'home', hash: COLLECTION_HASH }
   }
 }
 
+@keyframes hero-parallax {
+  to {
+    translate: 0 var(--hero-parallax-shift);
+  }
+}
+
 @keyframes hero-fade {
   from {
     opacity: 0;
@@ -140,6 +146,16 @@ const collectionRoute = { name: 'home', hash: COLLECTION_HASH }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .hero__image {
+    animation:
+      hero-zoom var(--duration-hero) ease-in-out forwards,
+      hero-parallax linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, exit;
   }
 }
 

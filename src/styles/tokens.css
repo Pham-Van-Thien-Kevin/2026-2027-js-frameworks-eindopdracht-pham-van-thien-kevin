@@ -54,6 +54,7 @@
   --duration-hero: 20s;
 
   --hero-zoom: 1.06;
+  --hero-parallax-shift: 30%;
   --hover-zoom: 1.03;
   --hero-min-height: 85svh;
   --measure: 34rem;
