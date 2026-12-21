@@ -4,7 +4,7 @@ import AppHeader from '@/components/AppHeader.vue'
 import CartDrawer from '@/components/CartDrawer.vue'
 import { useCart } from '@/composables/useCart'
 
-const { items, isOpen, subtotal, removeItem, closeCart } = useCart()
+const { items, isOpen, subtotal, updateQuantity, removeItem, closeCart } = useCart()
 </script>
 
 <template>
@@ -20,6 +20,7 @@ const { items, isOpen, subtotal, removeItem, closeCart } = useCart()
     :subtotal="subtotal"
     @close="closeCart"
     @remove="removeItem"
+    @update-quantity="updateQuantity"
   />
 </template>
 
