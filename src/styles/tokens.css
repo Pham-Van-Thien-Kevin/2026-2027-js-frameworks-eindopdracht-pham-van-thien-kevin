@@ -54,4 +54,7 @@
   --hover-zoom: 1.03;
   --hero-min-height: 85svh;
   --measure: 34rem;
+  --option-min-width: 10rem;
+  --opacity-disabled: 0.35;
+  --opacity-muted: 0.6;
 }
