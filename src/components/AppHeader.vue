@@ -1,27 +1,25 @@
 <script setup lang="ts">
-import { getChairSlug } from '@/composables/useChairs'
-import { FEATURED_CHAIR_ID, SITE_NAME } from '@/config/site'
+import CartButton from '@/components/CartButton.vue'
+import { useCart } from '@/composables/useCart'
+import { SITE_NAME } from '@/config/site'
 
-const navLinks = [
-  { label: 'Collection', to: { name: 'home' } },
-  {
-    label: 'Apex Racer R7',
-    to: { name: 'chair-detail', params: { id: getChairSlug(FEATURED_CHAIR_ID) } },
-  },
-]
+const navLinks = [{ label: 'Collection', to: { name: 'home' } }]
+
+const { count, openCart } = useCart()
 </script>
 
 <template>
   <header class="site-header">
     <div class="container site-header__inner">
       <RouterLink :to="{ name: 'home' }" class="site-header__logo">{{ SITE_NAME }}</RouterLink>
-      <nav aria-label="Main">
+      <nav class="site-header__nav" aria-label="Main">
         <ul class="site-header__links">
           <li v-for="link in navLinks" :key="link.label">
             <RouterLink :to="link.to" class="site-header__link label">{{ link.label }}</RouterLink>
           </li>
         </ul>
       </nav>
+      <CartButton :count="count" @open="openCart" />
     </div>
   </header>
 </template>
@@ -47,6 +45,10 @@ const navLinks = [
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   text-decoration: none;
+}
+
+.site-header__nav {
+  margin-left: auto;
 }
 
 .site-header__links {

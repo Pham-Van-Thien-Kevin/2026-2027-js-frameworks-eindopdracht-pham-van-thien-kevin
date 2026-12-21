@@ -57,4 +57,7 @@
   --option-min-width: 10rem;
   --opacity-disabled: 0.35;
   --opacity-muted: 0.6;
+  --tap-size: 2.75rem;
+  --drawer-width: 26rem;
+  --icon-stroke: 1.25;
 }
