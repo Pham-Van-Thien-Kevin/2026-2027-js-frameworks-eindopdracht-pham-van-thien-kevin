@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ImageFrame from '@/components/ImageFrame.vue'
+import QuantityStepper from '@/components/QuantityStepper.vue'
+import { MAX_QUANTITY, MIN_QUANTITY } from '@/config/cart'
 import { IMAGE_RATIO } from '@/config/images'
 import type { CartItem } from '@/types/cart'
 import { formatPrice } from '@/utils/format'
@@ -11,17 +13,21 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   remove: [key: string]
+  'update-quantity': [key: string, quantity: number]
 }>()
 
 const configuration = computed(() => props.item.configuration.join(', '))
 const lineTotal = computed(() =>
   formatPrice(props.item.unitPrice * props.item.quantity, props.item.currency),
 )
-const quantityLabel = computed(() => `Qty ${props.item.quantity}`)
 const removeLabel = computed(() => `Remove ${props.item.name} from cart`)
 
 function onRemove() {
   emit('remove', props.item.key)
+}
+
+function onQuantityChange(quantity: number) {
+  emit('update-quantity', props.item.key, quantity)
 }
 </script>
 
@@ -38,7 +44,13 @@ function onRemove() {
       <h3 class="cart-item__name">{{ item.name }}</h3>
       <p class="cart-item__configuration">{{ configuration }}</p>
       <div class="cart-item__meta">
-        <span>{{ quantityLabel }}</span>
+        <QuantityStepper
+          :quantity="item.quantity"
+          :min="MIN_QUANTITY"
+          :max="MAX_QUANTITY"
+          :label="item.name"
+          @change="onQuantityChange"
+        />
         <span class="cart-item__price">{{ lineTotal }}</span>
       </div>
       <button type="button" class="cart-item__remove" :aria-label="removeLabel" @click="onRemove">
@@ -80,7 +92,9 @@ function onRemove() {
 
 .cart-item__meta {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  margin-block: var(--space-2);
   font-size: var(--text-sm);
 }
 

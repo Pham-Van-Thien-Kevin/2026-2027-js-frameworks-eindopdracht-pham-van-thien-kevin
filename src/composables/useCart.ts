@@ -1,4 +1,5 @@
 import { computed, ref, watch } from 'vue'
+import { MAX_QUANTITY, MIN_QUANTITY } from '@/config/cart'
 import type { CartItem, NewCartItem } from '@/types/cart'
 
 const STORAGE_KEY = 'apex-chairs-cart'
@@ -15,6 +16,10 @@ function loadItems(): CartItem[] {
 
 function createKey(item: NewCartItem): string {
   return [item.chairId, ...item.configuration].join(KEY_SEPARATOR)
+}
+
+function clampQuantity(quantity: number): number {
+  return Math.min(Math.max(quantity, MIN_QUANTITY), MAX_QUANTITY)
 }
 
 const items = ref<CartItem[]>(loadItems())
@@ -39,10 +44,16 @@ export function useCart() {
     const existing = items.value.find((item) => item.key === key)
 
     if (existing) {
-      existing.quantity += 1
+      updateQuantity(key, existing.quantity + 1)
       return
     }
-    items.value = [...items.value, { ...newItem, key, quantity: 1 }]
+    items.value = [...items.value, { ...newItem, key, quantity: MIN_QUANTITY }]
+  }
+
+  function updateQuantity(key: string, quantity: number) {
+    items.value = items.value.map((item) =>
+      item.key === key ? { ...item, quantity: clampQuantity(quantity) } : item,
+    )
   }
 
   function removeItem(key: string) {
@@ -57,5 +68,15 @@ export function useCart() {
     isOpen.value = false
   }
 
-  return { items, isOpen, count, subtotal, addItem, removeItem, openCart, closeCart }
+  return {
+    items,
+    isOpen,
+    count,
+    subtotal,
+    addItem,
+    updateQuantity,
+    removeItem,
+    openCart,
+    closeCart,
+  }
 }

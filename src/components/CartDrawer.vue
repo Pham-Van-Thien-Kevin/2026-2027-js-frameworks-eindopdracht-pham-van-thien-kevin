@@ -14,6 +14,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
   remove: [key: string]
+  'update-quantity': [key: string, quantity: number]
 }>()
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
@@ -45,6 +46,10 @@ function onBackdropClick(event: MouseEvent) {
 function onRemove(key: string) {
   emit('remove', key)
 }
+
+function onUpdateQuantity(key: string, quantity: number) {
+  emit('update-quantity', key, quantity)
+}
 </script>
 
 <template>
@@ -63,7 +68,7 @@ function onRemove(key: string) {
 
       <ul v-if="hasItems" class="drawer__items">
         <li v-for="item in items" :key="item.key">
-          <CartItemRow :item="item" @remove="onRemove" />
+          <CartItemRow :item="item" @remove="onRemove" @update-quantity="onUpdateQuantity" />
         </li>
       </ul>
       <p v-else class="drawer__empty">Your cart is empty. Configure a chair to add it here.</p>
