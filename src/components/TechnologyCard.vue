@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import ImageFrame from '@/components/ImageFrame.vue'
 import { getChairRoute } from '@/composables/useChairs'
+import { IMAGE_RATIO } from '@/config/images'
 import type { Chair } from '@/types/chair'
+import type { GalleryImage } from '@/types/ui'
 
 const props = defineProps<{
   title: string
   text: string
+  image: GalleryImage
   chairs: Chair[]
 }>()
 
@@ -22,6 +26,7 @@ const hasLinks = computed(() => links.value.length > 0)
 
 <template>
   <article class="technology">
+    <ImageFrame :src="image.src" :alt="image.alt" :ratio="IMAGE_RATIO.card" />
     <h3 class="technology__title">{{ title }}</h3>
     <p class="technology__text">{{ text }}</p>
     <div v-if="hasLinks" class="technology__found">

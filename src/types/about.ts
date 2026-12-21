@@ -10,4 +10,5 @@ export interface LabTechnology {
   title: string
   text: string
   keyword: string
+  view: GalleryView
 }

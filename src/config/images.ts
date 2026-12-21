@@ -1,5 +1,6 @@
 export const CHAIR_IMAGE_DIR = 'images/chairs'
 export const HERO_IMAGE = 'hero.jpg'
+export const LAB_IMAGE_DIR = 'images/lab'
 export const IMAGE_EXTENSION = '.jpg'
 export const HERO_IMAGE_SIZE = { width: 2400, height: 1340 }
 export const CARD_IMAGE_POSITION = '35% center'

@@ -6,6 +6,7 @@ import { getChairViewImage, useChairs } from '@/composables/useChairs'
 import { COLLECTION_HASH, FEATURED_CHAIR_ID, SITE_NAME } from '@/config/site'
 import { COMPANY_VALUES, LAB_TECHNOLOGIES, STORY_PARAGRAPHS } from '@/data/about'
 import { getCollectionStats } from '@/utils/chair-info'
+import { getLabImage } from '@/utils/lab-image'
 
 const { getChairs, getChairById, getChairsWithFeature } = useChairs()
 
@@ -24,6 +25,7 @@ const values = COMPANY_VALUES.map((value) => ({
 const technologies = LAB_TECHNOLOGIES.map((technology) => ({
   title: technology.title,
   text: technology.text,
+  image: getLabImage(technology.view),
   chairs: getChairsWithFeature(technology.keyword),
 }))
 </script>
@@ -76,6 +78,7 @@ const technologies = LAB_TECHNOLOGIES.map((technology) => ({
           <TechnologyCard
             :title="technology.title"
             :text="technology.text"
+            :image="technology.image"
             :chairs="technology.chairs"
           />
         </li>
