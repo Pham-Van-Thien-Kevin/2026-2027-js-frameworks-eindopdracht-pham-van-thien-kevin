@@ -5,6 +5,7 @@ import AddToCart from '@/components/AddToCart.vue'
 import AssemblySteps from '@/components/AssemblySteps.vue'
 import ChairCard from '@/components/ChairCard.vue'
 import ColorSwatchPicker from '@/components/ColorSwatchPicker.vue'
+import DetailSection from '@/components/DetailSection.vue'
 import ExtrasPicker from '@/components/ExtrasPicker.vue'
 import InfoAccordion from '@/components/InfoAccordion.vue'
 import OptionSelector from '@/components/OptionSelector.vue'
@@ -131,40 +132,35 @@ watch(
       </div>
     </div>
 
-    <section class="detail__section container" aria-labelledby="about-heading">
-      <h2 id="about-heading" class="detail__heading">About this chair</h2>
+    <DetailSection title="About this chair" class="detail__section container">
       <div class="detail__about">
         <p class="detail__description">{{ chair.description }}</p>
         <ul class="detail__highlights">
           <li v-for="highlight in chair.highlights" :key="highlight">{{ highlight }}</li>
         </ul>
       </div>
-    </section>
+    </DetailSection>
 
     <div class="detail__section detail__columns container">
-      <section aria-labelledby="specs-heading">
-        <h2 id="specs-heading" class="detail__heading">Specifications</h2>
+      <DetailSection title="Specifications">
         <SpecsTable :specifications="chair.specifications" />
-      </section>
-      <section aria-labelledby="assembly-heading">
-        <h2 id="assembly-heading" class="detail__heading">Assembly</h2>
+      </DetailSection>
+      <DetailSection title="Assembly">
         <AssemblySteps :assembly="chair.assembly" />
-      </section>
+      </DetailSection>
     </div>
 
-    <section class="detail__section container" aria-labelledby="care-heading">
-      <h2 id="care-heading" class="detail__heading">Delivery and care</h2>
+    <DetailSection title="Delivery and care" class="detail__section container">
       <InfoAccordion :items="infoItems" />
-    </section>
+    </DetailSection>
 
-    <section class="detail__section container" aria-labelledby="related-heading">
-      <h2 id="related-heading" class="detail__heading">More from the collection</h2>
+    <DetailSection title="More from the collection" class="detail__section container">
       <ul class="detail__related">
         <li v-for="related in relatedChairs" :key="related.id">
           <ChairCard :chair="related" />
         </li>
       </ul>
-    </section>
+    </DetailSection>
   </article>
 </template>
 
@@ -227,10 +223,6 @@ watch(
 .detail__section {
   padding-block: var(--space-7);
   border-top: var(--border);
-}
-
-.detail__heading {
-  margin-bottom: var(--space-5);
 }
 
 .detail__about {
