@@ -1,5 +1,5 @@
 import type { Chair } from '@/types/chair'
-import type { InfoItem } from '@/types/ui'
+import type { InfoItem, StatItem } from '@/types/ui'
 import { formatPrice, pluralize } from '@/utils/format'
 
 const PAYMENT_LABELS: Record<string, string> = {
@@ -14,7 +14,9 @@ function shippingLines(chair: Chair): string[] {
 
   return [
     `${costLine}, delivered within ${pluralize(days, 'working day', 'working days')}.`,
-    assemblyRequired ? 'Delivered flat-packed, light assembly required.' : 'Delivered fully assembled.',
+    assemblyRequired
+      ? 'Delivered flat-packed, light assembly required.'
+      : 'Delivered fully assembled.',
   ]
 }
 
@@ -47,4 +49,20 @@ export function getChairInfoItems(chair: Chair): InfoItem[] {
     { title: 'Warranty', lines: warrantyLines(chair) },
     { title: 'Payment options', lines: paymentLines(chair) },
   ]
+}
+
+export function getChairStats(chair: Chair): StatItem[] {
+  const stats: StatItem[] = [
+    { label: 'Starting price', value: formatPrice(chair.basePrice, chair.currency) },
+  ]
+  const recline = chair.specifications.recline
+  const loads = chair.sizeFit.map((size) => size.maxLoadKg)
+
+  if (recline) {
+    stats.push({ label: 'Recline', value: recline })
+  }
+  if (loads.length > 0) {
+    stats.push({ label: 'Maximum load', value: `${Math.max(...loads)} kg` })
+  }
+  return stats
 }

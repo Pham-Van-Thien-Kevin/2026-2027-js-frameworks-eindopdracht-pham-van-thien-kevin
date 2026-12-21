@@ -6,7 +6,7 @@ import StockBadge from '@/components/StockBadge.vue'
 import {
   getChairHeroAlt,
   getChairHeroUrl,
-  getChairSlug,
+  getChairRoute,
   getChairStock,
 } from '@/composables/useChairs'
 import { useReveal } from '@/composables/useReveal'
@@ -25,15 +25,14 @@ const props = withDefaults(
 const card = useTemplateRef<HTMLElement>('card')
 const { isRevealed } = useReveal(card)
 
-const detailRoute = computed(() => ({
-  name: 'chair-detail',
-  params: { id: getChairSlug(props.chair.id) },
-}))
+const detailRoute = computed(() => getChairRoute(props.chair))
 const imageUrl = computed(() => getChairHeroUrl(props.chair))
 const imageAlt = computed(() => getChairHeroAlt(props.chair))
 const ratio = computed(() => (props.wide ? IMAGE_RATIO.wide : IMAGE_RATIO.card))
 const stock = computed(() => getChairStock(props.chair))
-const priceLabel = computed(() => `From ${formatPrice(props.chair.basePrice, props.chair.currency)}`)
+const priceLabel = computed(
+  () => `From ${formatPrice(props.chair.basePrice, props.chair.currency)}`,
+)
 const linkLabel = computed(() => `View ${props.chair.name}`)
 </script>
 

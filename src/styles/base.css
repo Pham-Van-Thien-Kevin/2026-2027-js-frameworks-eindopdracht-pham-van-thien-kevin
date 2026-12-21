@@ -121,6 +121,7 @@ ul[class] {
   font-weight: var(--weight-regular);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--duration) var(--ease),
@@ -132,11 +133,56 @@ ul[class] {
   color: var(--bg);
 }
 
+.button--solid {
+  border-color: var(--text);
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+.button--solid:hover {
+  border-color: var(--accent);
+}
+
+.button--on-ink {
+  border-color: var(--on-ink);
+  color: var(--on-ink);
+}
+
+.button--on-ink:hover {
+  background-color: var(--on-ink);
+  color: var(--ink);
+}
+
 .button:disabled {
   border-color: var(--line);
   background-color: transparent;
   color: var(--muted);
   cursor: not-allowed;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.icon-button:hover {
+  color: var(--accent);
+}
+
+.icon-button__icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
 }
 
 .visually-hidden {

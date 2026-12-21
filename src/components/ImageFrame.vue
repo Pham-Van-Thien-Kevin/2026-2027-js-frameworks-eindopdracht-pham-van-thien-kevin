@@ -73,6 +73,10 @@ function onError() {
 }
 
 .frame__placeholder {
-  background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface) 90%, var(--text)));
+  background: linear-gradient(
+    160deg,
+    var(--surface),
+    color-mix(in srgb, var(--surface) 90%, var(--text))
+  );
 }
 </style>

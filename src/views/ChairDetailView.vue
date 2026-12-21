@@ -93,7 +93,7 @@ watch(
         <ProductGallery :images="galleryImages" :glow="glowColor" />
       </div>
 
-      <div class="detail__config">
+      <div id="configure" class="detail__config">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol class="breadcrumb__list">
             <li><RouterLink :to="{ name: 'home' }">Collection</RouterLink></li>

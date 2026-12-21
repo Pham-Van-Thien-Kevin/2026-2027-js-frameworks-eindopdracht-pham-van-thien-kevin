@@ -125,7 +125,13 @@ function onSelect(name: string) {
 .swatch--sold-out .swatch__chip {
   opacity: var(--opacity-disabled);
   background:
-    linear-gradient(to top right, transparent 48%, var(--text) 48%, var(--text) 52%, transparent 52%),
+    linear-gradient(
+      to top right,
+      transparent 48%,
+      var(--text) 48%,
+      var(--text) 52%,
+      transparent 52%
+    ),
     linear-gradient(135deg, var(--swatch-main) 50%, var(--swatch-accent) 50%);
 }
 

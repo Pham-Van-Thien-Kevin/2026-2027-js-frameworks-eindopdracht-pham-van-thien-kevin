@@ -1,4 +1,5 @@
 import { CHAIR_IMAGE_DIR, GALLERY_VIEWS, HERO_IMAGE, IMAGE_EXTENSION } from '@/config/images'
+import { FLAGSHIP_CHAIR_IDS } from '@/config/site'
 import chairsData from '@/data/chairs.json'
 import imageManifest from '@/data/image-manifest.json'
 import type { Chair } from '@/types/chair'
@@ -11,6 +12,10 @@ const availableImages: Record<string, string[]> = imageManifest
 
 export function getChairSlug(id: string): string {
   return id.toLowerCase()
+}
+
+export function getChairRoute(chair: Chair, hash = '') {
+  return { name: 'chair-detail', params: { id: getChairSlug(chair.id) }, hash }
 }
 
 export function hasChairImage(id: string, fileName: string): boolean {
@@ -74,6 +79,10 @@ export function useChairs() {
     return chairs.find((chair) => getChairSlug(chair.id) === getChairSlug(slug))
   }
 
+  function getFlagshipChairs(): Chair[] {
+    return FLAGSHIP_CHAIR_IDS.map((id) => getChairById(id)).filter((chair) => chair !== undefined)
+  }
+
   function getAllTags(): string[] {
     const tags = new Set(chairs.flatMap((chair) => chair.tags))
     return [...tags].sort()
@@ -95,5 +104,12 @@ export function useChairs() {
       .slice(0, count)
   }
 
-  return { getChairs, getChairById, getAllTags, getPriceBounds, getRelatedChairs }
+  return {
+    getChairs,
+    getChairById,
+    getFlagshipChairs,
+    getAllTags,
+    getPriceBounds,
+    getRelatedChairs,
+  }
 }

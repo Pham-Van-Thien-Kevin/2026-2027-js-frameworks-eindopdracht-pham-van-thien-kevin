@@ -60,4 +60,10 @@
   --tap-size: 2.75rem;
   --drawer-width: 26rem;
   --icon-stroke: 1.25;
+  --radius-pill: 999px;
+  --z-header: 5;
+  --z-skip-link: 10;
+  --tile-min: 9rem;
+  --menu-max-height: 80dvh;
+  --backdrop: color-mix(in srgb, var(--ink) 40%, transparent);
 }

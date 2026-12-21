@@ -1,20 +1,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getChairHeroAlt, getChairHeroUrl, getChairSlug } from '@/composables/useChairs'
+import { getChairHeroAlt, getChairHeroUrl } from '@/composables/useChairs'
 import { HERO_IMAGE_SIZE } from '@/config/images'
+import { COLLECTION_HASH } from '@/config/site'
 import type { Chair } from '@/types/chair'
 
 const props = defineProps<{
   chair: Chair
   heading: string
+  intro: string
 }>()
 
 const imageUrl = computed(() => getChairHeroUrl(props.chair))
 const imageAlt = computed(() => getChairHeroAlt(props.chair))
-const detailRoute = computed(() => ({
-  name: 'chair-detail',
-  params: { id: getChairSlug(props.chair.id) },
-}))
+const collectionRoute = { name: 'home', hash: COLLECTION_HASH }
 </script>
 
 <template>
@@ -29,12 +28,10 @@ const detailRoute = computed(() => ({
       fetchpriority="high"
     />
     <div class="hero__content">
-      <h1 id="hero-heading" class="hero__heading label">{{ heading }}</h1>
-      <p class="hero__brand label">{{ chair.brand }}</p>
-      <p class="hero__title">{{ chair.name }}</p>
-      <p class="hero__tagline">{{ chair.tagline }}</p>
-      <RouterLink :to="detailRoute" class="hero__link label">
-        Discover<span class="visually-hidden"> the {{ chair.name }}</span>
+      <h1 id="hero-heading" class="hero__heading">{{ heading }}</h1>
+      <p class="hero__intro">{{ intro }}</p>
+      <RouterLink :to="collectionRoute" class="button button--on-ink">
+        Explore the collection
       </RouterLink>
     </div>
   </section>
@@ -70,7 +67,7 @@ const detailRoute = computed(() => ({
   z-index: -1;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--ink) 95%, transparent) 15%,
+    color-mix(in srgb, var(--ink) 95%, transparent) 20%,
     transparent 70%
   );
 }
@@ -78,47 +75,23 @@ const detailRoute = computed(() => ({
 .hero__content {
   align-self: end;
   display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-  max-width: var(--measure);
+  justify-items: center;
+  gap: var(--space-4);
   padding: var(--space-6) var(--gutter);
+  text-align: center;
   animation: hero-fade var(--duration-slow) var(--ease) var(--duration) both;
 }
 
 .hero__heading {
-  color: var(--accent-on-ink);
-}
-
-.hero__brand {
-  margin-top: var(--space-3);
-  color: var(--muted-on-ink);
-}
-
-.hero__title {
-  font-family: var(--font-display);
+  max-width: 12ch;
   font-size: var(--text-3xl);
-  font-weight: var(--weight-light);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
-.hero__tagline {
+.hero__intro {
+  max-width: var(--measure);
   font-size: var(--text-lg);
-  color: var(--on-ink);
-}
-
-.hero__link {
-  margin-top: var(--space-3);
-  padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--accent-on-ink);
-  color: var(--accent-on-ink);
-  text-decoration: none;
-  transition: color var(--duration) var(--ease);
-}
-
-.hero__link:hover {
-  color: var(--on-ink);
+  color: var(--muted-on-ink);
 }
 
 @media (min-width: 64rem) {
@@ -133,14 +106,17 @@ const detailRoute = computed(() => ({
   }
 
   .hero::after {
-    background:
-      linear-gradient(to left, color-mix(in srgb, var(--ink) 85%, transparent) 20%, transparent 60%),
-      linear-gradient(to top, color-mix(in srgb, var(--ink) 80%, transparent), transparent 35%);
+    background: linear-gradient(
+      to left,
+      color-mix(in srgb, var(--ink) 80%, transparent) 15%,
+      transparent 55%
+    );
   }
 
   .hero__content {
     align-self: center;
     justify-self: end;
+    width: min(40%, var(--measure));
     margin-right: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
     padding: 0;
   }

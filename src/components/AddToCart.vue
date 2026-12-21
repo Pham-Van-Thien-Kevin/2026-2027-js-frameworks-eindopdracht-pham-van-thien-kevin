@@ -20,12 +20,7 @@ function onAdd() {
 <template>
   <div class="add-to-cart">
     <p v-if="!available" class="add-to-cart__unavailable label">Currently unavailable</p>
-    <button
-      type="button"
-      class="button add-to-cart__button"
-      :disabled="!available"
-      @click="onAdd"
-    >
+    <button type="button" class="button add-to-cart__button" :disabled="!available" @click="onAdd">
       Add to cart
     </button>
     <p class="add-to-cart__status" role="status">
