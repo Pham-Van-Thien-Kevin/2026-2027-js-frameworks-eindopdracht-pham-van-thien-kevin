@@ -19,7 +19,7 @@ const currentYear = new Date().getFullYear()
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__intro">
-        <RouterLink :to="{ name: 'home' }" class="site-footer__brand">{{ SITE_NAME }}</RouterLink>
+        <RouterLink :to="{ name: 'home' }" class="site-footer__brand tap-target">{{ SITE_NAME }}</RouterLink>
         <p class="site-footer__statement">Gaming chairs, made quietly well.</p>
       </div>
       <FooterColumn title="Explore" :links="NAV_LINKS" />

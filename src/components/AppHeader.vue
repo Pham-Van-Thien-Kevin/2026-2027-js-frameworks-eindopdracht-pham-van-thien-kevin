@@ -55,7 +55,7 @@ function closeMenuWithKeyboard() {
         :chairs="flagships"
         @navigate="closeMenu"
       />
-      <RouterLink :to="{ name: 'home' }" class="site-header__logo">{{ SITE_NAME }}</RouterLink>
+      <RouterLink :to="{ name: 'home' }" class="site-header__logo tap-target">{{ SITE_NAME }}</RouterLink>
       <CartButton class="site-header__cart" :count="count" @open="openCart" />
     </div>
     <div v-if="isMenuOpen" class="site-header__backdrop" @click="closeMenu"></div>

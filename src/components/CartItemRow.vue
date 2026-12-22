@@ -53,7 +53,7 @@ function onQuantityChange(quantity: number) {
         />
         <span class="cart-item__price">{{ lineTotal }}</span>
       </div>
-      <button type="button" class="cart-item__remove" :aria-label="removeLabel" @click="onRemove">
+      <button type="button" class="cart-item__remove tap-target" :aria-label="removeLabel" @click="onRemove">
         Remove
       </button>
     </div>

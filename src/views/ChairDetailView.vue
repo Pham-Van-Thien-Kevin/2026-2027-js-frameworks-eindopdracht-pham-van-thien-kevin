@@ -97,7 +97,7 @@ watch(
       <div id="configure" class="detail__config">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol class="breadcrumb__list">
-            <li><RouterLink :to="{ name: 'home' }">Collection</RouterLink></li>
+            <li><RouterLink :to="{ name: 'home' }" class="tap-target">Collection</RouterLink></li>
             <li aria-current="page">{{ chair.name }}</li>
           </ol>
         </nav>
@@ -182,6 +182,7 @@ watch(
 .breadcrumb__list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   padding: 0;
   list-style: none;

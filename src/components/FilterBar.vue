@@ -115,6 +115,7 @@ const maxPlaceholder = computed(() => String(props.priceBounds.max))
 
 .filters__input {
   width: 100%;
+  min-height: var(--tap-size);
   padding: var(--space-2) 0;
   border: 0;
   border-bottom: var(--border);
@@ -149,6 +150,7 @@ const maxPlaceholder = computed(() => String(props.priceBounds.max))
 
 .filters__check {
   display: flex;
+  min-height: var(--tap-size);
   align-items: center;
   gap: var(--space-3);
   align-self: end;
