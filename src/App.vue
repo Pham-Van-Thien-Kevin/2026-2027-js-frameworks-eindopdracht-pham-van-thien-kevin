@@ -8,7 +8,7 @@ const { items, isOpen, subtotal, updateQuantity, removeItem, closeCart } = useCa
 </script>
 
 <template>
-  <a class="skip-link label" href="#main">Skip to content</a>
+  <a class="skip-link label tap-target" href="#main">Skip to content</a>
   <AppHeader />
   <main id="main" class="site-main" tabindex="-1">
     <RouterView />

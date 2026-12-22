@@ -173,6 +173,12 @@ ul[class] {
   transition: color var(--duration-fast) var(--ease);
 }
 
+.tap-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+}
+
 .icon-button:hover {
   color: var(--accent);
 }
