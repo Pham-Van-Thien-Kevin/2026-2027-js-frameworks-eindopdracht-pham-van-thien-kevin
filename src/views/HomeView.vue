@@ -8,6 +8,7 @@ import HeroSection from '@/components/HeroSection.vue'
 import { useChairFilters } from '@/composables/useChairFilters'
 import { useChairs } from '@/composables/useChairs'
 import { FEATURED_CHAIR_ID } from '@/config/site'
+import { pluralize } from '@/utils/format'
 
 const { getChairs, getChairById, getFlagshipChairs, getAllTags, getPriceBounds } = useChairs()
 
@@ -19,10 +20,7 @@ const priceBounds = getPriceBounds()
 
 const { filters, filteredChairs, resetFilters } = useChairFilters(chairs)
 
-const resultLabel = computed(() => {
-  const count = filteredChairs.value.length
-  return `${count} ${count === 1 ? 'chair' : 'chairs'}`
-})
+const resultLabel = computed(() => pluralize(filteredChairs.value.length, 'chair', 'chairs'))
 </script>
 
 <template>
