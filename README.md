@@ -40,7 +40,7 @@ Voor `dev` en `build` draait automatisch `scripts/generate-image-manifest.mjs`. 
 | `/about`           | `about`        | Over het merk en de technologie uit ons lab                            |
 | `/:pathMatch(.*)*` | `not-found`    | 404-pagina                                                             |
 
-Elke route wordt pas geladen als je ze bezoekt (lazy loading).
+Elke route wordt pas geladen als je ze bezoekt (lazy loading). De paginatitel komt uit `meta.title` en wordt in `router.afterEach` gezet. De detailpagina zet zelf de naam van de stoel als titel.
 
 ## Mappenstructuur
 
@@ -48,7 +48,7 @@ Elke route wordt pas geladen als je ze bezoekt (lazy loading).
 public/images/        Foto's van de stoelen (per id) en van het lab
 scripts/              Script dat het fotomanifest genereert
 src/
-  components/         34 componenten, één verantwoordelijkheid per bestand
+  components/         35 componenten, één verantwoordelijkheid per bestand
   composables/        Herbruikbare logica: useCart, useChairs, useChairFilters, useConfigurator, useReveal
   config/             Vaste waarden: winkelmandje, checkout, foto's, navigatie, site
   data/               JSON met de stoelen en de teksten van de about-pagina
@@ -69,7 +69,7 @@ src/
 | Winkelmandje                                       | `useCart` kan toevoegen, verwijderen, het aantal aanpassen (1 tot 10) en het totaal berekenen. Het mandje wordt bewaard in `localStorage` en gebruikt in `App`, `AppHeader`, `ChairDetailView` en `CheckoutView`. |
 | Formulier met eigen validatie                      | `CheckoutForm` met `utils/checkout-validation.ts`: verplichte velden, getrimde invoer, eigen foutmeldingen, geen verzending bij fouten, focus op het eerste foute veld                                            |
 | Filteren en sorteren met teller                    | `FilterBar` en `useChairFilters`. Het resultaat is een `computed` op een kopie van de data, de teller staat in `HomeView`. De filters staan in de URL, zodat je een gefilterde lijst kunt delen.                  |
-| Minstens 9 componenten, 3 met props en 2 met emits | 34 componenten, waarvan 30 met props en 16 met emits, bv. `QuantityStepper` (`change`) en `CartItemRow` (`remove`, `update-quantity`)                                                                             |
+| Minstens 9 componenten, 3 met props en 2 met emits | 35 componenten, waarvan 31 met props en 16 met emits, bv. `QuantityStepper` (`change`) en `CartItemRow` (`remove`, `update-quantity`). `DetailSection` krijgt zijn inhoud via een slot.                           |
 | Responsive van 360px tot brede schermen            | Mobile-first CSS met `min-width`-breakpoints (40rem, 48rem, 64rem), grid met `auto-fill` en `clamp()` voor vloeiende tekstgroottes en marges                                                                      |
 
 ## Foto's
