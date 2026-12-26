@@ -26,6 +26,7 @@ defineProps<{
 .stats__item {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: var(--space-1);
 }
 
