@@ -84,12 +84,12 @@ src/
 
 - **Claude Code** gebruikte ik om te coderen en om een design in mijn eigen stijl te maken. In `AGENTS.md` zette ik vaste regels, zodat ik ze niet telkens moest herhalen. Ik liet Claude ook na elke wijziging uitleggen wat er veranderd was en waarom.
 - **Claude** hielp me met ideeën, teksten en betere prompts. Ook deze README liet ik nakijken, met de prompt "verbeter de taalfouten in mijn README".
-- **Adobe Firefly** gebruikte ik om de stoelen in verschillende kleuren te genereren.
+- **Adobe Firefly** gebruikte ik voor de foto's van de stoelen en het lab.
 
 ### Wat goed werkte en wat niet
 
 - De foto's van Gemini leken op AI-slop en die van ChatGPT vond ik niet realistisch genoeg. Met Adobe Firefly kreeg ik wel betere foto's.
-- Claude vond fouten in de code die we samen oplosten, maar tijdens het testen bleek de oplossing toch niet goed.
+- De build en lint slaagden, maar toen ik de site in de browser liet testen, bleek de 404-pagina geen opmaak te hebben. Een geslaagde build betekent dus niet dat alles goed is.
 - `AGENTS.md` bevatte SEO-regels voor code die niet in het project zat. Die regels zijn verwijderd.
 
 ### Wat ik zelf aanpaste en nakeek
