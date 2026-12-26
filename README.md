@@ -74,39 +74,31 @@ src/
 
 ## Foto's
 
-- **Apex Racer R7:** ✏️ _Vul aan: waar komen deze foto's vandaan?_
+- **Apex Racer R7:** de foto's zijn met AI gegenereerd op basis van stockfoto's van Adobe Stock als referentie.
 - **De tien andere stoelen:** hoofdfoto en zijaanzicht gegenereerd met Adobe Firefly.
 - **De vier lab-foto's** op de about-pagina: gegenereerd met Adobe Firefly.
 
-## Kritische reflectie op het gebruik van AI
+## Kritische reflectie op mijn AI-gebruik
 
-> ✏️ _Deze sectie schrijf ik zelf. Vervang elke vraag door je eigen antwoord en verwijder daarna de vragen._
+### Welke tools ik gebruikte en hoe
 
-### Waarvoor ik AI gebruikte
+- **Claude Code** gebruikte ik om te coderen en om een design in mijn eigen stijl te maken. In `AGENTS.md` zette ik vaste regels, zodat ik ze niet telkens moest herhalen. Ik liet Claude ook na elke wijziging uitleggen wat er veranderd was en waarom.
+- **Claude** hielp me met ideeën, teksten en betere prompts. Ook deze README liet ik nakijken, met de prompt "verbeter de taalfouten in mijn README".
+- **Adobe Firefly** gebruikte ik om de stoelen in verschillende kleuren te genereren.
 
-- _Welke tools gebruikte je (bv. Claude Code, Adobe Firefly) en waarvoor precies?_
-- _Wat deed je bewust zelf, en waarom?_
+### Wat goed werkte en wat niet
 
-### Wat goed ging
+- De foto's van Gemini leken op AI-slop en die van ChatGPT vond ik niet realistisch genoeg. Met Adobe Firefly kreeg ik wel betere foto's.
+- Claude vond fouten in de code die we samen oplosten, maar tijdens het testen bleek de oplossing toch niet goed.
+- `AGENTS.md` bevatte SEO-regels voor code die niet in het project zat. Die regels zijn verwijderd.
 
-- _Waar hielp AI je echt vooruit? Geef een concreet voorbeeld uit dit project._
+### Wat ik zelf aanpaste en nakeek
 
-### Wat misliep
+- Rond de productgalerij zat een gloed die niet in mijn design paste. Die liet ik verwijderen.
+- Toen commits niet op zichzelf bouwden, kwam er een regel bij in `AGENTS.md`: elke commit moet `npm run build` halen.
+- Ik kan grotendeels zonder AI uitleggen hoe `useCart` werkt. Voeg ik twee keer dezelfde stoel toe, dan gaat het aantal naar 2 en verdubbelt de prijs van die stoel. Het totaal is een `computed`, zodat het automatisch opnieuw berekend wordt. Het mandje blijft na het herladen bestaan, omdat het in `localStorage` zit. Het moeilijkst vond ik de gedeelde state: `items` staat buiten de functie, zodat alle componenten hetzelfde mandje gebruiken.
 
-- _Welke fouten maakte AI die je zelf moest opmerken of laten oplossen? Bijvoorbeeld: commits die niet op zichzelf bouwden, of Firefly-foto's die niet klopten met de beschrijving._
-- _Hoe merkte je die fouten op?_
+### Wat ik leerde en anders zou doen
 
-### Hoe ik AI bijstuurde
-
-- _Welke regels legde je op (bv. in `AGENTS.md`), en waarom net die?_
-- _Werkten die regels? Waar niet?_
-
-### Begrijp ik mijn eigen code?
-
-- _Kun je elke regel uitleggen? Welk deel vond je het moeilijkst om te begrijpen?_
-- _Wat heb je bijgeleerd dat je zonder AI niet of trager had geleerd? En wat heb je net minder geleerd?_
-
-### Mijn conclusie
-
-- _Zou je AI volgende keer op dezelfde manier gebruiken? Wat zou je anders doen?_
-- _Waar ligt voor jou de grens tussen AI als hulp en AI die het werk voor je doet?_
+- Zonder AI had dit project veel langer geduurd. AI kon mijn fouten uitleggen, maar ik moet de code altijd zelf controleren en testen.
+- Volgende keer geef ik van in het begin duidelijkere prompts, zodat er minder fouten in de code komen.
