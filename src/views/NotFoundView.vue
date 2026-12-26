@@ -1,5 +1,3 @@
-<script setup lang="ts"></script>
-
 <template>
   <section class="not-found container">
     <h1 class="not-found__heading">Page not found</h1>

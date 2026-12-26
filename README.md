@@ -4,6 +4,8 @@ Een webshop voor luxe gamingstoelen, gebouwd met Vue 3 als eindopdracht voor JS 
 
 Het startproduct is de **Apex Racer R7 Gaming Chair** (`src/data/pham_van_thien.json`). Daarnaast staan er tien gelijkaardige stoelen in de collectie. Je kunt de collectie filteren en sorteren, per stoel een kleur en extra's kiezen, en stoelen in een winkelmandje leggen en afrekenen.
 
+De volledige commitgeschiedenis staat op [GitHub](https://github.com/Pham-Van-Thien-Kevin/2026-2027-js-frameworks-eindopdracht-pham-van-thien-kevin/commits/main).
+
 ## Installeren en starten
 
 Vereist: Node.js `^22.18.0` of `>=24.12.0`.
